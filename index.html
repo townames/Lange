@@ -4,7 +4,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+
 <title>Rytų Prūsijos istoriniai vietovardžiai – Dietrich Lange</title>
+
 <meta name="description" content="Rytų Prūsijos istorinių vietovardžių paieška žemėlapyje.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Rytų Prūsijos istorinių vietovardžių peržiūra">
@@ -343,6 +345,10 @@ footer {
 
 "use strict";
 
+const CSV_URL = "./Istoriniu_vietovardziu_list.csv";
+const MAX_VISIBLE_POINTS = 100;
+const GRID_SIZE = 0.1;
+
 const map = L.map("map", {
   preferCanvas:true
 }).setView([54.65,21],8);
@@ -383,8 +389,11 @@ map.addControl(new L.Control.Draw({
 
 let places = [];
 let selected = null;
+let spatialGrid = new Map();
+let updateTimer = null;
 
 const markerLayer = L.layerGroup().addTo(map);
+const canvasRenderer = L.canvas({padding:0.5});
 
 const statusEl = document.getElementById("status");
 const results = document.getElementById("results");
@@ -395,13 +404,7 @@ function status(message,kind) {
   statusEl.className = "status" + (kind ? " " + kind : "");
 }
 
-/*
-  CSV struktūra:
-  ID;Istorinis_pavadinimas;LAT;LON
-
-  Visi vienodą ID turintys pavadinimai
-  sujungiami į vieną vietovę.
-*/
+/* CSV nuskaitymas ir grupavimas pagal ID */
 
 function parseCSV(text) {
 
@@ -456,11 +459,146 @@ function parseCSV(text) {
   return [...groups.values()];
 }
 
-/*
-  Rezultatai pateikiami dviem stulpeliais.
-  Vienos vietovės pavadinimų variantai
-  pateikiami kartu, po jos ID antrašte.
-*/
+/* Geografinio indekso sudarymas */
+
+function buildSpatialIndex() {
+
+  spatialGrid.clear();
+
+  let minLat = 90;
+  let maxLat = -90;
+  let minLon = 180;
+  let maxLon = -180;
+
+  places.forEach(place => {
+
+    const x = Math.floor(place.lon / GRID_SIZE);
+    const y = Math.floor(place.lat / GRID_SIZE);
+    const key = x + ":" + y;
+
+    if(!spatialGrid.has(key)) {
+      spatialGrid.set(key,[]);
+    }
+
+    spatialGrid.get(key).push(place);
+
+    minLat = Math.min(minLat,place.lat);
+    maxLat = Math.max(maxLat,place.lat);
+    minLon = Math.min(minLon,place.lon);
+    maxLon = Math.max(maxLon,place.lon);
+
+  });
+
+  if(places.length) {
+
+    map.fitBounds(
+      [[minLat,minLon],[maxLat,maxLon]],
+      {padding:[18,18]}
+    );
+
+  }
+}
+
+/* Tikrinami matomo žemėlapio langeliai */
+
+function getVisiblePlaces(bounds) {
+
+  const south = bounds.getSouth();
+  const north = bounds.getNorth();
+  const west = bounds.getWest();
+  const east = bounds.getEast();
+
+  const minX = Math.floor(west / GRID_SIZE);
+  const maxX = Math.floor(east / GRID_SIZE);
+  const minY = Math.floor(south / GRID_SIZE);
+  const maxY = Math.floor(north / GRID_SIZE);
+
+  const found = [];
+
+  for(let x=minX;x<=maxX;x++) {
+
+    for(let y=minY;y<=maxY;y++) {
+
+      const bucket = spatialGrid.get(x + ":" + y);
+
+      if(!bucket) continue;
+
+      for(const place of bucket) {
+
+        if(bounds.contains([place.lat,place.lon])) {
+          found.push(place);
+        }
+
+      }
+    }
+  }
+
+  return found;
+}
+
+/* Žemėlapio taškų atnaujinimas */
+
+function updateVisibleMarkers() {
+
+  markerLayer.clearLayers();
+
+  if(!places.length) return;
+
+  const visiblePlaces = getVisiblePlaces(map.getBounds());
+
+  if(visiblePlaces.length > MAX_VISIBLE_POINTS) {
+
+    status(
+      "Matomoje teritorijoje yra " +
+      visiblePlaces.length +
+      " vietovių. Priartinkite žemėlapį, kad liktų ne daugiau kaip 100."
+    );
+
+    return;
+  }
+
+  visiblePlaces.forEach(place => {
+
+    L.circleMarker(
+      [place.lat,place.lon],
+      {
+        renderer:canvasRenderer,
+        radius:4,
+        color:"#315c72",
+        weight:1,
+        fillColor:"#315c72",
+        fillOpacity:.8
+      }
+    )
+    .bindTooltip(
+      place.names[0] + " (ID " + place.id + ")"
+    )
+    .addTo(markerLayer);
+
+  });
+
+  status(
+    "Žemėlapyje rodoma " +
+    visiblePlaces.length +
+    " vietovių."
+  );
+}
+
+/* Atnaujinimas po žemėlapio judėjimo */
+
+function scheduleMarkerUpdate() {
+
+  clearTimeout(updateTimer);
+
+  updateTimer = setTimeout(
+    updateVisibleMarkers,
+    150
+  );
+}
+
+map.on("moveend zoomend",scheduleMarkerUpdate);
+
+/* Rezultatų pateikimas */
 
 function render(items) {
 
@@ -546,9 +684,7 @@ function render(items) {
   results.append(grid);
 }
 
-/*
-  Naujas stačiakampis pakeičia seną pasirinkimą.
-*/
+/* Naujas stačiakampis */
 
 map.on(L.Draw.Event.CREATED,event => {
 
@@ -566,9 +702,7 @@ map.on(L.Draw.Event.CREATED,event => {
 
 });
 
-/*
-  Išvalyti pasirinkimą.
-*/
+/* Išvalyti pasirinkimą */
 
 document.getElementById("clear").onclick = () => {
 
@@ -585,13 +719,7 @@ document.getElementById("clear").onclick = () => {
 
 };
 
-/*
-  RUN:
-  1. Surandamos pasirinkto stačiakampio vietovės.
-  2. Skaičiuojamos skirtingos vietovės pagal ID.
-  3. Jei daugiau kaip 5 – nieko nerodoma.
-  4. Jei 5 arba mažiau – rodomi variantai.
-*/
+/* RUN – paieška visame CSV geografiniame indekse */
 
 document.getElementById("run").onclick = () => {
 
@@ -609,11 +737,7 @@ document.getElementById("run").onclick = () => {
 
   }
 
-  const bounds = selected.getBounds();
-
-  const found = places.filter(place =>
-    bounds.contains([place.lat,place.lon])
-  );
+  const found = getVisiblePlaces(selected.getBounds());
 
   if(found.length > 5) {
 
@@ -648,11 +772,9 @@ document.getElementById("run").onclick = () => {
 
 };
 
-/*
-  CSV duomenų įkėlimas.
-*/
+/* CSV įkėlimas */
 
-fetch("./Istoriniu_vietovardziu_list.csv")
+fetch(CSV_URL)
 
 .then(response => {
 
@@ -672,78 +794,15 @@ fetch("./Istoriniu_vietovardziu_list.csv")
     throw Error("CSV faile nerasta tinkamų įrašų.");
   }
 
-  const bounds = L.latLngBounds(
-    places.map(p => [p.lat,p.lon])
-  );
-
-  map.fitBounds(bounds,{padding:[18,18]});
-
-
-
- // Žemėlapyje rodome taškus tik tada,
-  // kai matomoje teritorijoje yra ne daugiau kaip 100 vietovių.
-
-  const MAX_VISIBLE_POINTS = 100;
-  const canvasRenderer = L.canvas({ padding: 0.5 });
-
-  function updateVisibleMarkers() {
-
-    markerLayer.clearLayers();
-
-    const bounds = map.getBounds();
-
-    const visiblePlaces = places.filter(place =>
-      bounds.contains([place.lat, place.lon])
-    );
-
-    if (visiblePlaces.length > MAX_VISIBLE_POINTS) {
-      status(
-        "Matomoje teritorijoje yra " +
-        visiblePlaces.length +
-        " vietovių. Priartinkite žemėlapį, kad liktų ne daugiau kaip 100."
-      );
-      return;
-    }
-
-    visiblePlaces.forEach(place => {
-
-      L.circleMarker(
-        [place.lat, place.lon],
-        {
-          renderer: canvasRenderer,
-          radius: 4,
-          color: "#315c72",
-          weight: 1,
-          fillColor: "#315c72",
-          fillOpacity: 0.8
-        }
-      )
-      .bindTooltip(
-        place.names[0] + " (ID " + place.id + ")"
-      )
-      .addTo(markerLayer);
-
-    });
-
-    status(
-      "Žemėlapyje rodoma " +
-      visiblePlaces.length +
-      " vietovių."
-    );
-  }
-
-  map.on("moveend zoomend", updateVisibleMarkers);
-
-  updateVisibleMarkers();
-
-
-  
+  buildSpatialIndex();
 
   status(
     "Įkelta " +
     places.length.toLocaleString("lt-LT") +
-    " skirtingų vietovių iš CSV."
+    " skirtingų vietovių. Priartinkite žemėlapį."
   );
+
+  updateVisibleMarkers();
 
 })
 
@@ -753,8 +812,7 @@ fetch("./Istoriniu_vietovardziu_list.csv")
 
   status(
     "Nepavyko įkelti CSV: " +
-    error.message +
-    ". Patikrinkite, ar CSV ir index.html yra tame pačiame aplanke.",
+    error.message,
     "error"
   );
 
