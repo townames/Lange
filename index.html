@@ -265,8 +265,12 @@ footer {
     <span id="count" class="hint">Rezultatų nėra</span>
   </div>
 
-  <div id="results" class="empty">
-    KL14 žemėlapis rodomas kairėje. Automatinis vietovardžių sąrašo susiejimas su žemėlapio masteliu laikinai išjungtas.
+  <div class="search-wrap">
+    <input id="search" type="search" placeholder="Ieškoti istorinio vietovardžio…" aria-label="Ieškoti istorinio vietovardžio" autocomplete="off">
+  </div>
+
+  <div id="results" class="empty" aria-live="polite">
+    Įkeliami istoriniai vietovardžiai…
   </div>
 
 </section>
@@ -276,16 +280,120 @@ footer {
 
 <footer class="wrap">
   Duomenų šaltinis:
-  <a href="./Istoriniu_vietovardziu_list.csv">
-    Istoriniu_vietovardziu_list.csv
+  <a href="./Istoriniu_vietovardziu_sarasas.csv">
+    Istoriniu_vietovardziu_sarasas.csv
   </a>.
 </footer>
 
 <script>
-// KL14 rodomas QGIS Cloud iframe viduje.
-// Dėl skirtingų domenų saugumo apribojimų šiame puslapyje
-// laikinai išjungtas automatinis vietovardžių sąrašo susiejimas
-// su įterpto žemėlapio masteliu ir matoma teritorija.
+(() => {
+  const csvUrl = './Istoriniu_vietovardziu_sarasas.csv';
+  const resultsEl = document.getElementById('results');
+  const countEl = document.getElementById('count');
+  const searchEl = document.getElementById('search');
+  let allGroups = [];
+
+  // CSV parseris palaiko kabutėmis apgaubtus laukus ir kabliataškius.
+  function parseCSV(text) {
+    const rows = [];
+    let row = [], field = '', quoted = false;
+    for (let i = 0; i < text.length; i++) {
+      const ch = text[i];
+      if (quoted) {
+        if (ch === '"' && text[i + 1] === '"') { field += '"'; i++; }
+        else if (ch === '"') quoted = false;
+        else field += ch;
+      } else if (ch === '"') quoted = true;
+      else if (ch === ';') { row.push(field); field = ''; }
+      else if (ch === '\n') {
+        row.push(field.replace(/\r$/, ''));
+        if (row.some(value => value.trim() !== '')) rows.push(row);
+        row = []; field = '';
+      } else field += ch;
+    }
+    row.push(field.replace(/\r$/, ''));
+    if (row.some(value => value.trim() !== '')) rows.push(row);
+    return rows;
+  }
+
+  function render() {
+    const term = searchEl.value.trim().toLocaleLowerCase('lt');
+    const groups = allGroups.filter(group =>
+      !term || group.names.some(name => name.toLocaleLowerCase('lt').includes(term))
+    );
+
+    countEl.textContent = `${groups.length.toLocaleString('lt-LT')} vietovių`;
+    if (!groups.length) {
+      resultsEl.className = 'empty';
+      resultsEl.textContent = term ? 'Pagal šią paiešką vietovardžių nerasta.' : 'CSV faile vietovardžių nerasta.';
+      return;
+    }
+
+    // Vietovių grupės pakaitomis paskirstomos į du stulpelius.
+    const columns = [[], []];
+    groups.forEach((group, index) => {
+      const block = document.createElement('div');
+      block.className = 'place-block';
+      group.names.forEach((name, nameIndex) => {
+        const entry = document.createElement('div');
+        entry.className = nameIndex === 0 ? 'entry primary' : 'entry';
+        entry.textContent = name;
+        block.appendChild(entry);
+      });
+      columns[index % 2].push(block);
+    });
+
+    resultsEl.className = 'columns';
+    resultsEl.replaceChildren();
+    columns.forEach(items => {
+      const col = document.createElement('div');
+      col.className = 'result-col';
+      items.forEach(item => col.appendChild(item));
+      resultsEl.appendChild(col);
+    });
+  }
+
+  async function loadCSV() {
+    try {
+      const response = await fetch(csvUrl, { cache: 'no-cache' });
+      if (!response.ok) throw new Error(`HTTP ${response.status}`);
+      const buffer = await response.arrayBuffer();
+      let text;
+      try { text = new TextDecoder('utf-8', { fatal: true }).decode(buffer); }
+      catch (_) { text = new TextDecoder('windows-1252').decode(buffer); }
+      const rows = parseCSV(text);
+      if (!rows.length) throw new Error('CSV failas tuščias.');
+
+      const header = rows.shift().map(value => value.trim());
+      const idIndex = header.indexOf('ID');
+      const nameIndex = header.indexOf('Istorinis_pavadinimas');
+      if (idIndex < 0 || nameIndex < 0) {
+        throw new Error('CSV faile nerasti stulpeliai ID ir Istorinis_pavadinimas.');
+      }
+
+      const byId = new Map();
+      rows.forEach(row => {
+        const id = (row[idIndex] || '').trim();
+        const name = (row[nameIndex] || '').trim();
+        if (!id || !name || id === '0' || name === 'Not associated with any town') return;
+        if (!byId.has(id)) byId.set(id, []);
+        const names = byId.get(id);
+        if (!names.includes(name)) names.push(name);
+      });
+
+      allGroups = Array.from(byId, ([id, names]) => ({ id, names }));
+      if (!allGroups.length) throw new Error('CSV faile nerasta tinkamų vietovardžių.');
+      render();
+    } catch (error) {
+      resultsEl.className = 'status error';
+      resultsEl.textContent = `Nepavyko įkelti vietovardžių CSV failo (${error.message}). Patikrinkite, ar Istoriniu_vietovardziu_sarasas.csv yra įkeltas į tą patį GitHub Pages aplanką kaip index.html.`;
+      countEl.textContent = 'Įkėlimo klaida';
+    }
+  }
+
+  searchEl.addEventListener('input', render);
+  loadCSV();
+})();
 </script>
 
 </body>
