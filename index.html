@@ -6,7 +6,6 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 
 <title>Rytų Prūsijos istoriniai vietovardžiai – Dietrich Lange</title>
-
 <meta name="description" content="Rytų Prūsijos istorinių vietovardžių paieška žemėlapyje.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Rytų Prūsijos istorinių vietovardžių peržiūra">
@@ -27,7 +26,9 @@
   --accent2:#234657;
 }
 
-* { box-sizing:border-box; }
+* {
+  box-sizing:border-box;
+}
 
 body {
   margin:0;
@@ -39,7 +40,7 @@ body {
 header {
   background:linear-gradient(#14212c99,#14212c99),url("./hero.jpg") center 48%/cover no-repeat;
   color:#fff;
-  padding:28px 20px;
+  padding:22px 16px;
 }
 
 .wrap {
@@ -55,17 +56,19 @@ header {
 }
 
 h1 {
-  margin:.25rem 0;
+  margin:.2rem 0;
   font-size:clamp(1.7rem,3vw,2.4rem);
   line-height:1.15;
 }
 
 header p {
-  margin:.35rem 0 0;
+  margin:.25rem 0 0;
   color:#e2edf2;
 }
 
-main { padding:16px 0 24px; }
+main {
+  padding:16px 0 24px;
+}
 
 .workspace {
   display:grid;
@@ -100,7 +103,7 @@ h2 {
 }
 
 #map {
-  height:clamp(400px,72vh,760px);
+  height:clamp(360px,64.8vh,684px);
   width:100%;
   border:1px solid var(--line);
   border-radius:9px;
@@ -127,7 +130,9 @@ button {
   cursor:pointer;
 }
 
-button:hover { background:var(--accent2); }
+button:hover {
+  background:var(--accent2);
+}
 
 button.secondary {
   background:#e8eef1;
@@ -169,49 +174,31 @@ button.secondary {
 }
 
 .result-col {
+  min-width:0;
   border:1px solid var(--line);
   border-radius:9px;
   overflow:hidden;
   background:#fff;
 }
 
-.col-head {
-  padding:8px 11px;
-  background:#eaf0f3;
-  color:#344957;
-  font-size:.78rem;
-  text-transform:uppercase;
-  letter-spacing:.04em;
-  font-weight:700;
-}
-
-.entry {
-  padding:8px 11px;
-  border-bottom:1px solid var(--line);
-  overflow-wrap:anywhere;
-}
-
-.entry:last-child { border-bottom:0; }
-
-.entry.primary {
-  font-weight:750;
-  color:#234657;
-  background:#f8fafb;
-}
-
-.entry small {
-  display:block;
-  color:var(--muted);
-  font-weight:400;
-  font-size:.77rem;
-}
-
 .place-group {
-  background:#edf3f6;
-  padding:8px 11px;
+  padding:9px 11px;
+  border-bottom:1px solid var(--line);
+}
+
+.place-group + .place-group {
+  border-top:3px solid #eaf0f3;
+}
+
+.place-name {
+  padding:2px 0;
+  overflow-wrap:anywhere;
+  color:var(--ink);
+}
+
+.place-name:first-child {
   font-weight:750;
   color:#234657;
-  border-bottom:1px solid var(--line);
 }
 
 .empty {
@@ -248,17 +235,41 @@ footer {
 }
 
 @media(max-width:900px) {
-  .workspace { grid-template-columns:1fr; }
-  .map-panel { position:relative; top:auto; }
-  #map { height:52vh; min-height:330px; }
+  .workspace {
+    grid-template-columns:1fr;
+  }
+
+  .map-panel {
+    position:relative;
+    top:auto;
+  }
+
+  #map {
+    height:47vh;
+    min-height:297px;
+  }
 }
 
 @media(max-width:560px) {
-  .wrap { width:calc(100% - 14px); }
-  header { padding:22px 10px; }
-  .panel { padding:10px; }
-  .columns { grid-template-columns:1fr; }
-  #map { height:48vh; }
+  .wrap {
+    width:calc(100% - 14px);
+  }
+
+  header {
+    padding:18px 10px;
+  }
+
+  .panel {
+    padding:10px;
+  }
+
+  .columns {
+    grid-template-columns:1fr;
+  }
+
+  #map {
+    height:43vh;
+  }
 }
 </style>
 </head>
@@ -348,6 +359,7 @@ footer {
 const CSV_URL = "./Istoriniu_vietovardziu_list.csv";
 const MAX_VISIBLE_POINTS = 100;
 const GRID_SIZE = 0.1;
+const MAX_ROWS_PER_COLUMN = 22;
 
 const map = L.map("map", {
   preferCanvas:true
@@ -382,8 +394,7 @@ map.addControl(new L.Control.Draw({
   },
   edit:{
     featureGroup:drawn,
-    edit:false,
-    remove:true
+    edit:false
   }
 }));
 
@@ -616,70 +627,51 @@ function render(items) {
 
   count.textContent = items.length + " vietov.";
 
-  const rows = [];
+  const columns = [
+    document.createElement("div"),
+    document.createElement("div")
+  ];
+
+  columns.forEach(col => {
+    col.className = "result-col";
+  });
+
+  /*
+    Visų tos pačios vietovės variantų grupė
+    pateikiama viename stulpelyje.
+    Grupės neskaidomos tarp stulpelių.
+  */
+
+  const columnRows = [0,0];
 
   items.forEach(place => {
 
-    rows.push({
-      group:true,
-      text:place.names[0] || ("ID " + place.id),
-      meta:
-        "ID " + place.id +
-        " · " +
-        place.lat.toFixed(5) +
-        ", " +
-        place.lon.toFixed(5)
-    });
+    const names = place.names;
+    const targetColumn =
+      columnRows[0] <= columnRows[1] ? 0 : 1;
 
-    place.names.forEach((name,index) => {
+    const group = document.createElement("div");
+    group.className = "place-group";
 
-      rows.push({
-        text:name,
-        primary:index === 0
-      });
+    names.forEach((name,index) => {
+
+      const line = document.createElement("div");
+      line.className = "place-name";
+      line.textContent = name;
+
+      group.append(line);
 
     });
+
+    columns[targetColumn].append(group);
+    columnRows[targetColumn] += names.length;
 
   });
 
   const grid = document.createElement("div");
   grid.className = "columns";
 
-  for(let c=0;c<2;c++) {
-
-    const col = document.createElement("div");
-    col.className = "result-col";
-
-    const heading = document.createElement("div");
-    heading.className = "col-head";
-    heading.textContent = "Stulpelis " + (c+1);
-
-    col.append(heading);
-
-    rows.slice(c*20,c*20+20).forEach(row => {
-
-      const el = document.createElement("div");
-
-      el.className = row.group
-        ? "place-group"
-        : "entry" + (row.primary ? " primary" : "");
-
-      el.textContent = row.text;
-
-      if(row.meta) {
-
-        const small = document.createElement("small");
-        small.textContent = row.meta;
-        el.append(small);
-
-      }
-
-      col.append(el);
-
-    });
-
-    grid.append(col);
-  }
+  columns.forEach(col => grid.append(col));
 
   results.append(grid);
 }
@@ -719,7 +711,7 @@ document.getElementById("clear").onclick = () => {
 
 };
 
-/* RUN – paieška visame CSV geografiniame indekse */
+/* RUN – paieška pagal visą CSV indeksą */
 
 document.getElementById("run").onclick = () => {
 
