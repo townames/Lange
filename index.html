@@ -2,123 +2,725 @@
 <!doctype html>
 <html lang="lt">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rytų Prūsijos istoriniai vietovardžiai – Dietrich Lange</title>
+<meta name="description" content="Rytų Prūsijos istorinių vietovardžių paieška žemėlapyje.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Rytų Prūsijos istorinių vietovardžių peržiūra">
+<meta property="og:url" content="https://townames.github.io/Lange/">
 
-  <title>Placenames from Geographisches Ortsregister Ostpreußen (2005), Dietrich LANGE</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="https://unpkg.com/leaflet-draw@1.0.4/dist/leaflet.draw.css">
 
-  <meta name="description"
-        content="Rytų Prūsijos senųjų vietovardžių peržiūra.">
+<style>
+:root {
+  color-scheme: light;
+  --ink:#202a35;
+  --muted:#657383;
+  --line:#dce3e8;
+  --paper:#fff;
+  --wash:#f3f6f8;
+  --accent:#315c72;
+  --accent2:#234657;
+}
 
-  <!-- WhatsApp, Facebook and other social previews -->
-  <meta property="og:type" content="website">
-  <meta property="og:title"
-        content="Rytų Prūsijos senųjų vietovardžių peržiūra">
-  <meta property="og:description"
-        content="Rytų Prūsijos istoriniai vietovardžiai iš knygos Geographisches Ortsregister Ostpreußen (2005); Ortsinformationen nach Dietrich LANGE">
-  <meta property="og:url"
-        content="https://townames.github.io/Lange/">
+* { box-sizing:border-box; }
 
+body {
+  margin:0;
+  background:var(--wash);
+  color:var(--ink);
+  font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;
+}
 
-  <meta name="twitter:card" content="summary_large_image">
+header {
+  background:linear-gradient(#14212c99,#14212c99),url("./hero.jpg") center 48%/cover no-repeat;
+  color:#fff;
+  padding:28px 20px;
+}
 
-  <style>
+.wrap {
+  width:min(1500px,calc(100% - 24px));
+  margin:auto;
+}
 
+.eyebrow {
+  text-transform:uppercase;
+  letter-spacing:.12em;
+  font-size:.75rem;
+  opacity:.85;
+}
 
-    :root { color-scheme: light; --ink:#202a35; --muted:#657383; --line:#dce3e8; --paper:#fff; --wash:#f3f6f8; --accent:#315c72; --accent2:#234657; }
-    * { box-sizing:border-box; }
-    body { margin:0; background:var(--wash); color:var(--ink); font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;  }
-    header { background:linear-gradient(#14212c88,#14212c88),url("./hero.jpg") center 48% / cover no-repeat; color:white; padding:34px 20px 30px; }
-    .wrap { width:min(1300px,100% - 20px); margin-inline:auto; }
-    .eyebrow { text-transform:uppercase; letter-spacing:.12em; font-size:.76rem; opacity:.8; }
-    h1 { margin:.25rem 0 .35rem; font-size:clamp(1.8rem,4vw,2.7rem); line-height:1.15; }
-    header p { margin:.4rem 0 0; max-width:760px; color:#e2edf2; }
-    main { padding:18px 0 24px; }
-    .workspace { display:grid; grid-template-columns:minmax(320px, 0.9fr) minmax(0, 1.22fr); gap:16px; align-items:start; }
-    .map-panel { position:sticky; top:12px; min-width:0; }
-    .map-frame { position:relative; width:100%; height:clamp(276px,65vh,600px); overflow:hidden; border:1px solid var(--line); border-radius:10px; background:#edf2f5; }
-    .map-frame iframe { width:100%; height:100%; border:0; display:block; }
-    .map-selection-marker { position:absolute; width:22px; height:22px; border:3px solid #fff; border-radius:50%; background:#e00000; box-shadow:0 0 0 2px #b00000, 0 2px 8px #0008; transform:translate(-50%,-50%); pointer-events:none; z-index:2; display:none; }
-    .list-column { min-width:0; }
-    .list-scroll { max-height:calc(100vh - 300px); min-height:280px; overflow:auto; overscroll-behavior:contain; }
-    .page-jumps { display:flex; justify-content:center; flex-wrap:wrap; gap:5px; margin-top:12px; }
-    .page-jumps button { min-width:34px; min-height:34px; padding:4px 8px; }
-    .page-jumps button[aria-current="page"] { background:var(--accent2); outline:2px solid #82b6d0; }
-    @media (max-width:850px) { .workspace { grid-template-columns:1fr; } .map-panel { position:sticky; top:0; z-index:5; } .map-frame { height:260px; } .list-scroll { max-height:65vh; } }
-    .panel { background:var(--paper); border:1px solid var(--line); border-radius:14px; padding:20px; box-shadow:0 4px 16px #172b3810; }
-    .filters { display:grid; grid-template-columns:minmax(220px,2fr) minmax(180px,1fr) auto; gap:12px; align-items:end; }
-    label { display:block; font-weight:650; font-size:.9rem; margin-bottom:6px; }
-    input, select, button { font:inherit; }
-    input, select { width:100%; min-height:44px; border:1px solid #b9c6cf; border-radius:8px; padding:9px 11px; background:white; color:var(--ink); }
-    input:focus, select:focus, button:focus-visible, a:focus-visible { outline:3px solid #82b6d0; outline-offset:2px; }
-    button { min-height:44px; padding:9px 15px; border:0; border-radius:8px; background:var(--accent); color:white; font-weight:650; cursor:pointer; }
-    button:hover { background:var(--accent2); }
-    .hint { color:var(--muted); font-size:.9rem; margin:12px 0 0; }
-    .summary { display:flex; gap:10px 18px; align-items:center; justify-content:space-between; flex-wrap:wrap; margin:20px 2px 12px; color:var(--muted); font-size:.92rem; }
-    .summary strong { color:var(--ink); }
-    .table-wrap { overflow:auto; border:1px solid var(--line); border-radius:12px; background:white; }
-    table { border-collapse:collapse; width:100%; min-width:760px; }
-    th, td { padding:12px 14px; border-bottom:1px solid var(--line); text-align:left; vertical-align:top; }
-    th { background:#eaf0f3; color:#344957; font-size:.82rem; text-transform:uppercase; letter-spacing:.035em; position:sticky; top:0; }
-    tbody tr:hover { background:#f7fafb; }
-    tbody tr:last-child td { border-bottom:0; }
-    td:first-child { font-weight:650; }
-    a { color:#215d7a; text-underline-offset:3px; }
-    .tag { display:inline-block; padding:2px 8px; border-radius:99px; background:#eaf2f5; color:#315c72; font-size:.82rem; }
-    .parish-summary-row { background:#edf3f6; cursor:pointer; }
-    .parish-summary-row:hover { background:#e2edf2; }
-    .parish-toggle { background:transparent; color:#234657; padding:5px 0; min-height:34px; text-align:left; font-weight:750; }
-    .parish-toggle:hover { background:transparent; text-decoration:underline; }
-    .parish-count { color:var(--muted); font-size:.92rem; }
-    .parish-detail-row td:first-child { width:1%; }
-    .empty { padding:30px 16px; text-align:center; color:var(--muted); }
-    .pager { display:flex; justify-content:center; align-items:center; gap:12px; margin:12px 0 0; }
-    .pager button { min-height:38px; }
-    .pager button:disabled { opacity:.4; cursor:not-allowed; }
-    footer { color:var(--muted); font-size:.86rem; padding:0 0 28px; }
-    @media (max-width:700px) {
-      header { padding:26px 0; }
-      .filters { grid-template-columns:1fr; }
-      .panel { padding:15px; }
-      .wrap { width:min(100% - 20px,1180px); }
-    }
-  </style>
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-49WKN3NH9J"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
+h1 {
+  margin:.25rem 0;
+  font-size:clamp(1.7rem,3vw,2.4rem);
+  line-height:1.15;
+}
 
-  gtag('config', 'G-49WKN3NH9J');
-</script>
+header p {
+  margin:.35rem 0 0;
+  color:#e2edf2;
+}
+
+main { padding:16px 0 24px; }
+
+.workspace {
+  display:grid;
+  grid-template-columns:minmax(320px,1fr) minmax(400px,1.05fr);
+  gap:15px;
+  align-items:start;
+}
+
+.panel {
+  background:var(--paper);
+  border:1px solid var(--line);
+  border-radius:13px;
+  padding:15px;
+  box-shadow:0 4px 16px #172b3810;
+  min-width:0;
+}
+
+.map-panel {
+  position:sticky;
+  top:10px;
+}
+
+h2 {
+  font-size:1.18rem;
+  margin:0 0 5px;
+}
+
+.hint {
+  color:var(--muted);
+  font-size:.9rem;
+  margin:4px 0 12px;
+}
+
+#map {
+  height:clamp(400px,72vh,760px);
+  width:100%;
+  border:1px solid var(--line);
+  border-radius:9px;
+  background:#eaf0f3;
+}
+
+.actions {
+  display:flex;
+  gap:8px;
+  align-items:center;
+  flex-wrap:wrap;
+  margin-top:12px;
+}
+
+button {
+  font:inherit;
+  min-height:40px;
+  padding:8px 16px;
+  border:0;
+  border-radius:8px;
+  background:var(--accent);
+  color:white;
+  font-weight:650;
+  cursor:pointer;
+}
+
+button:hover { background:var(--accent2); }
+
+button.secondary {
+  background:#e8eef1;
+  color:#294656;
+}
+
+.status {
+  margin:10px 0 0;
+  padding:10px 12px;
+  border-radius:8px;
+  background:#f0f4f6;
+  color:#415361;
+  font-size:.91rem;
+}
+
+.status.error {
+  background:#fff0ed;
+  color:#8b2e20;
+}
+
+.status.success {
+  background:#edf6ef;
+  color:#245b35;
+}
+
+.results-head {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
+  flex-wrap:wrap;
+  margin-bottom:12px;
+}
+
+.columns {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:12px;
+}
+
+.result-col {
+  border:1px solid var(--line);
+  border-radius:9px;
+  overflow:hidden;
+  background:#fff;
+}
+
+.col-head {
+  padding:8px 11px;
+  background:#eaf0f3;
+  color:#344957;
+  font-size:.78rem;
+  text-transform:uppercase;
+  letter-spacing:.04em;
+  font-weight:700;
+}
+
+.entry {
+  padding:8px 11px;
+  border-bottom:1px solid var(--line);
+  overflow-wrap:anywhere;
+}
+
+.entry:last-child { border-bottom:0; }
+
+.entry.primary {
+  font-weight:750;
+  color:#234657;
+  background:#f8fafb;
+}
+
+.entry small {
+  display:block;
+  color:var(--muted);
+  font-weight:400;
+  font-size:.77rem;
+}
+
+.place-group {
+  background:#edf3f6;
+  padding:8px 11px;
+  font-weight:750;
+  color:#234657;
+  border-bottom:1px solid var(--line);
+}
+
+.empty {
+  padding:32px 16px;
+  text-align:center;
+  color:var(--muted);
+  border:1px dashed #cbd5dc;
+  border-radius:9px;
+  background:#fafcfd;
+}
+
+.legend {
+  display:flex;
+  gap:14px;
+  flex-wrap:wrap;
+  color:var(--muted);
+  font-size:.82rem;
+  margin-top:8px;
+}
+
+.dot {
+  display:inline-block;
+  width:9px;
+  height:9px;
+  border-radius:50%;
+  background:#315c72;
+  margin-right:5px;
+}
+
+footer {
+  padding:0 0 24px;
+  color:var(--muted);
+  font-size:.84rem;
+}
+
+@media(max-width:900px) {
+  .workspace { grid-template-columns:1fr; }
+  .map-panel { position:relative; top:auto; }
+  #map { height:52vh; min-height:330px; }
+}
+
+@media(max-width:560px) {
+  .wrap { width:calc(100% - 14px); }
+  header { padding:22px 10px; }
+  .panel { padding:10px; }
+  .columns { grid-template-columns:1fr; }
+  #map { height:48vh; }
+}
+</style>
 </head>
 
+<body>
 
-  <header>
-    <div class="wrap">
-      <div class="eyebrow">Istoriniai šaltiniai vietovardžiai</div>
-      <h1>Rytų Prūsijos senųjų vietovardžių peržiūra</h1>
-      <p>Prūsijos senųjų vietovardžių peržiūra iš knygos Geographisches Ortsregister Ostpreußen (2005); Ortsinformationen nach Dietrich LANGE</p>
+<header>
+<div class="wrap">
+  <div class="eyebrow">Istoriniai šaltiniai · vietovardžiai</div>
+  <h1>Rytų Prūsijos senųjų vietovardžių peržiūra</h1>
+  <p>
+    <i>Geographisches Ortsregister Ostpreußen</i> (2005)
+    · Ortsinformationen nach Dietrich LANGE
+  </p>
+</div>
+</header>
+
+<main class="wrap">
+<div class="workspace">
+
+<section class="panel map-panel">
+
+  <h2>Pasirinkite teritoriją</h2>
+
+  <p class="hint">
+    Žemėlapyje nubrėžkite stačiakampį ir spauskite RUN.
+    Jei jame yra daugiau kaip 5 skirtingos vietovės,
+    rezultatai nebus rodomi.
+  </p>
+
+  <div id="map"></div>
+
+  <div class="actions">
+    <button id="run">RUN</button>
+    <button id="clear" class="secondary">Išvalyti pasirinkimą</button>
+  </div>
+
+  <div class="legend">
+    <span><i class="dot"></i>CSV vietovė</span>
+    <span>Stačiakampio įrankis – žemėlapio viršuje dešinėje.</span>
+  </div>
+
+  <div id="status" class="status">
+    Įkeliami vietovardžių duomenys…
+  </div>
+
+</section>
+
+<section class="panel">
+
+  <div class="results-head">
+    <div>
+      <h2>Vietovardžiai pasirinktame kvadrate</h2>
+      <p class="hint" style="margin:3px 0 0">
+        To paties ID pavadinimų variantai grupuojami kartu.
+      </p>
     </div>
-  </header>
-  <body>
-  <main class="wrap">
-    <div class="workspace">
-    <section class="panel map-panel" aria-label="Rytų Prūsijos senųjų vietovardžių peržiūra">
-      <h2 style="margin:0 0 8px;font-size:1.35rem">Rytų Prūsijos senųjų vietovardžių peržiūra</h2>
-      <p class="hint" style="margin:0 0 12px">Interaktyvus žemėlapis su originaliais GIS sluoksniais.</p>
-      <div class="map-frame">
-        <iframe
-          title="Rytų Prūsijos senųjų vietovardžių peržiūra pagal knygą Geographisches Ortsregister Ostpreußen (2005)"
-          id="main-map-frame" src="https://qgiscloud.com/Townames/KL14/?l=Apskrities%20centras%2CParapijos%20centras%2CVietov%C4%97%2CMi%C5%A1kas%2CMikrotoponimas%2CPiliakalnis%2CJ%C5%ABros%20%C4%AFlanka%2CJ%C5%ABros%20kranto%20linija%2CE%C5%BEerai%2CE%C5%BEer%C5%B3%20pavadinimai%2CDidel%C4%97s%20up%C4%97s%2CUp%C4%97s%2CPalv%C4%97s%2CLietuvos%20siena%2CLenkijos%20siena%2Cktowns%20copy%20copy!%2Cupeskl_2!&bl=osm_hdm&t=KL14&e=2200000%2C7170000%2C2600000%2C7550000"
-          loading="lazy"
-          allow="fullscreen"
-          referrerpolicy="strict-origin-when-cross-origin"
-          allowfullscreen></iframe>
-        <div id="map-selection-marker" class="map-selection-marker" aria-label="Pasirinkta vietovė"></div>
-      </div>
-    </section>
-    <div class="list-column">
-  </script>
+
+    <span id="count" class="hint">Rezultatų nėra</span>
+  </div>
+
+  <div id="results" class="empty">
+    Pasirinkite teritoriją žemėlapyje ir paspauskite RUN.
+  </div>
+
+</section>
+
+</div>
+</main>
+
+<footer class="wrap">
+  Duomenų šaltinis:
+  <a href="./Istoriniu_vietovardziu_list.csv">
+    Istoriniu_vietovardziu_list.csv
+  </a>.
+  Žemėlapio pagrindas: © OpenStreetMap.
+</footer>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="https://unpkg.com/leaflet-draw@1.0.4/dist/leaflet.draw.js"></script>
+
+<script>
+(() => {
+
+"use strict";
+
+const map = L.map("map", {
+  preferCanvas:true
+}).setView([54.65,21],8);
+
+L.tileLayer(
+  "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",
+  {
+    maxZoom:18,
+    attribution:
+      '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
+  }
+).addTo(map);
+
+const drawn = new L.FeatureGroup();
+map.addLayer(drawn);
+
+map.addControl(new L.Control.Draw({
+  draw:{
+    rectangle:{
+      shapeOptions:{
+        color:"#d21f26",
+        weight:2,
+        fillOpacity:.08
+      }
+    },
+    polygon:false,
+    polyline:false,
+    circle:false,
+    circlemarker:false,
+    marker:false
+  },
+  edit:{
+    featureGroup:drawn,
+    edit:false,
+    remove:true
+  }
+}));
+
+let places = [];
+let selected = null;
+
+const markerLayer = L.layerGroup().addTo(map);
+
+const statusEl = document.getElementById("status");
+const results = document.getElementById("results");
+const count = document.getElementById("count");
+
+function status(message,kind) {
+  statusEl.textContent = message;
+  statusEl.className = "status" + (kind ? " " + kind : "");
+}
+
+/*
+  CSV struktūra:
+  ID;Istorinis_pavadinimas;LAT;LON
+
+  Visi vienodą ID turintys pavadinimai
+  sujungiami į vieną vietovę.
+*/
+
+function parseCSV(text) {
+
+  const lines = text
+    .replace(/^\uFEFF/,"")
+    .split(/\r?\n/);
+
+  const groups = new Map();
+
+  for(let i=1;i<lines.length;i++) {
+
+    if(!lines[i].trim()) continue;
+
+    const a = lines[i].split(";");
+
+    if(a.length < 4) continue;
+
+    const id = a[0].trim();
+    const name = a[1].trim();
+    const lat = Number(a[2].trim());
+    const lon = Number(a[3].trim());
+
+    if(
+      !id ||
+      !name ||
+      !Number.isFinite(lat) ||
+      !Number.isFinite(lon) ||
+      lat < -90 ||
+      lat > 90 ||
+      lon < -180 ||
+      lon > 180
+    ) continue;
+
+    if(!groups.has(id)) {
+      groups.set(id,{
+        id,
+        lat,
+        lon,
+        names:[],
+        seen:new Set()
+      });
+    }
+
+    const place = groups.get(id);
+
+    if(!place.seen.has(name)) {
+      place.names.push(name);
+      place.seen.add(name);
+    }
+  }
+
+  return [...groups.values()];
+}
+
+/*
+  Rezultatai pateikiami dviem stulpeliais.
+  Vienos vietovės pavadinimų variantai
+  pateikiami kartu, po jos ID antrašte.
+*/
+
+function render(items) {
+
+  results.className = "";
+  results.replaceChildren();
+
+  if(!items.length) {
+
+    results.className = "empty";
+    results.textContent = "Šiame pasirinkime vietovardžių nerasta.";
+    count.textContent = "0 vietovių";
+
+    return;
+  }
+
+  count.textContent = items.length + " vietov.";
+
+  const rows = [];
+
+  items.forEach(place => {
+
+    rows.push({
+      group:true,
+      text:place.names[0] || ("ID " + place.id),
+      meta:
+        "ID " + place.id +
+        " · " +
+        place.lat.toFixed(5) +
+        ", " +
+        place.lon.toFixed(5)
+    });
+
+    place.names.forEach((name,index) => {
+
+      rows.push({
+        text:name,
+        primary:index === 0
+      });
+
+    });
+
+  });
+
+  const grid = document.createElement("div");
+  grid.className = "columns";
+
+  for(let c=0;c<2;c++) {
+
+    const col = document.createElement("div");
+    col.className = "result-col";
+
+    const heading = document.createElement("div");
+    heading.className = "col-head";
+    heading.textContent = "Stulpelis " + (c+1);
+
+    col.append(heading);
+
+    rows.slice(c*20,c*20+20).forEach(row => {
+
+      const el = document.createElement("div");
+
+      el.className = row.group
+        ? "place-group"
+        : "entry" + (row.primary ? " primary" : "");
+
+      el.textContent = row.text;
+
+      if(row.meta) {
+
+        const small = document.createElement("small");
+        small.textContent = row.meta;
+        el.append(small);
+
+      }
+
+      col.append(el);
+
+    });
+
+    grid.append(col);
+  }
+
+  results.append(grid);
+}
+
+/*
+  Naujas stačiakampis pakeičia seną pasirinkimą.
+*/
+
+map.on(L.Draw.Event.CREATED,event => {
+
+  drawn.clearLayers();
+
+  selected = event.layer;
+  drawn.addLayer(selected);
+
+  status("Teritorija pasirinkta. Spauskite RUN.");
+
+  results.className = "empty";
+  results.textContent = "Pasirinkimas paruoštas. Spauskite RUN.";
+
+  count.textContent = "Laukiama RUN";
+
+});
+
+/*
+  Išvalyti pasirinkimą.
+*/
+
+document.getElementById("clear").onclick = () => {
+
+  drawn.clearLayers();
+  selected = null;
+
+  results.className = "empty";
+  results.textContent =
+    "Pasirinkite teritoriją žemėlapyje ir paspauskite RUN.";
+
+  count.textContent = "Rezultatų nėra";
+
+  status("Pasirinkimas išvalytas.");
+
+};
+
+/*
+  RUN:
+  1. Surandamos pasirinkto stačiakampio vietovės.
+  2. Skaičiuojamos skirtingos vietovės pagal ID.
+  3. Jei daugiau kaip 5 – nieko nerodoma.
+  4. Jei 5 arba mažiau – rodomi variantai.
+*/
+
+document.getElementById("run").onclick = () => {
+
+  if(!places.length) {
+
+    status("Duomenys dar neįkelti. Palaukite.","error");
+    return;
+
+  }
+
+  if(!selected) {
+
+    status("Pirmiausia nubrėžkite stačiakampį.","error");
+    return;
+
+  }
+
+  const bounds = selected.getBounds();
+
+  const found = places.filter(place =>
+    bounds.contains([place.lat,place.lon])
+  );
+
+  if(found.length > 5) {
+
+    results.className = "empty";
+
+    results.textContent =
+      "Pasirinktoje teritorijoje yra " +
+      found.length +
+      " skirtingų vietovių. Sąrašas nerodomas – pasirinkite mažesnį plotą (ne daugiau kaip 5 vietovės).";
+
+    count.textContent = found.length + " vietovių";
+
+    status(
+      "Daugiau kaip 5 vietovės – rezultatai nerodomi.",
+      "error"
+    );
+
+    return;
+  }
+
+  found.sort((a,b) =>
+    a.names[0].localeCompare(b.names[0],"lt")
+  );
+
+  render(found);
+
+  status(
+    "Rasta " + found.length +
+    " vietovių. Pateikti jų pavadinimų variantai.",
+    "success"
+  );
+
+};
+
+/*
+  CSV duomenų įkėlimas.
+*/
+
+fetch("./Istoriniu_vietovardziu_list.csv")
+
+.then(response => {
+
+  if(!response.ok) {
+    throw Error("HTTP " + response.status);
+  }
+
+  return response.text();
+
+})
+
+.then(text => {
+
+  places = parseCSV(text);
+
+  if(!places.length) {
+    throw Error("CSV faile nerasta tinkamų įrašų.");
+  }
+
+  const bounds = L.latLngBounds(
+    places.map(p => [p.lat,p.lon])
+  );
+
+  map.fitBounds(bounds,{padding:[18,18]});
+
+  places.forEach(place => {
+
+    L.circleMarker(
+      [place.lat,place.lon],
+      {
+        renderer:L.canvas(),
+        radius:2.4,
+        color:"#315c72",
+        weight:1,
+        fillColor:"#315c72",
+        fillOpacity:.7
+      }
+    )
+    .bindTooltip(
+      place.names[0] + " (ID " + place.id + ")"
+    )
+    .addTo(markerLayer);
+
+  });
+
+  status(
+    "Įkelta " +
+    places.length.toLocaleString("lt-LT") +
+    " skirtingų vietovių iš CSV."
+  );
+
+})
+
+.catch(error => {
+
+  console.error(error);
+
+  status(
+    "Nepavyko įkelti CSV: " +
+    error.message +
+    ". Patikrinkite, ar CSV ir index.html yra tame pačiame aplanke.",
+    "error"
+  );
+
+});
+
+})();
+</script>
+
 </body>
 </html>
