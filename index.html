@@ -10,6 +10,7 @@
 <meta property="og:title" content="Rytų Prūsijos istorinių vietovardžių peržiūra">
 <meta property="og:url" content="https://townames.github.io/Lange/">
 
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 
 <style>
 :root {
@@ -95,21 +96,12 @@ h2 {
   margin:4px 0 12px;
 }
 
- .map-frame {
-  position:relative;
-  width:100%;
+#map {
   height:clamp(360px,64.8vh,684px);
-  overflow:hidden;
+  width:100%;
   border:1px solid var(--line);
   border-radius:9px;
   background:#eaf0f3;
-}
-
-.map-frame iframe {
-  display:block;
-  width:100%;
-  height:100%;
-  border:0;
 }
 
 .status {
@@ -200,7 +192,7 @@ footer {
 @media(max-width:900px) {
   .workspace { grid-template-columns:1fr; }
   .map-panel { position:relative; top:auto; }
-  .map-frame { height:52vh; min-height:330px; }
+  #map { height:52vh; min-height:330px; }
 }
 
 @media(max-width:560px) {
@@ -209,7 +201,7 @@ footer {
   .panel { padding:10px; }
   .columns { grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; }
   .entry, .place-group { padding:7px 8px; }
-  .map-frame { height:48vh; }
+  #map { height:48vh; }
 }
 </style>
 </head>
@@ -230,25 +222,11 @@ footer {
 <main class="wrap">
 <div class="workspace">
 
-<section class="panel map-panel" aria-label="Karaliaučiaus srities žemėlapis">
+<section class="panel map-panel">
 
-  <h2 style="margin:0 0 8px;font-size:1.35rem">Karaliaučiaus srities žemėlapis</h2>
-  <p class="hint" style="margin:0 0 12px">Interaktyvus žemėlapis su originaliais GIS sluoksniais.</p>
-
-  <div class="map-frame">
-    <iframe
-      title="Karaliaučiaus srities vietovardžių interaktyvus GIS žemėlapis"
-      id="main-map-frame"
-      src="https://qgiscloud.com/Townames/KL14/?l=Apskrities%20centras%2CParapijos%20centras%2CVietov%C4%97%2CMi%C5%A1kas%2CMikrotoponimas%2CPiliakalnis%2CJ%C5%ABros%20%C4%AFlanka%2CJ%C5%ABros%20kranto%20linija%2CE%C5%BEerai%2CE%C5%BEer%C5%B3%20pavadinimai%2CDidel%C4%97s%20up%C4%97s%2CUp%C4%97s%2CPalv%C4%97s%2CLietuvos%20siena%2CLenkijos%20siena%2Cktowns%20copy%20copy!%2Cupeskl_2!&amp;bl=osm_hdm&amp;t=KL14&amp;e=2200000%2C7170000%2C2600000%2C7550000"
-      loading="lazy"
-      allow="fullscreen"
-      referrerpolicy="strict-origin-when-cross-origin"
-      allowfullscreen></iframe>
-  </div>
-
-  <p class="hint" style="margin-top:10px">
-    <a href="https://qgiscloud.com/Townames/KL14/" target="_blank" rel="noopener noreferrer">Atidaryti žemėlapį atskirame lange ↗</a>
-  </p>
+  <h2>Žemėlapis</h2>
+  <div id="map"></div>
+  <div id="status" hidden></div>
 
 </section>
 
@@ -265,12 +243,8 @@ footer {
     <span id="count" class="hint">Rezultatų nėra</span>
   </div>
 
-  <div class="search-wrap">
-    <input id="search" type="search" placeholder="Ieškoti istorinio vietovardžio…" aria-label="Ieškoti istorinio vietovardžio" autocomplete="off">
-  </div>
-
-  <div id="results" class="empty" aria-live="polite">
-    Įkeliami istoriniai vietovardžiai…
+  <div id="results" class="empty">
+    Priartinkite žemėlapį. Pavadinimai bus rodomi automatiškai, kai matomoje srityje liks 10 arba mažiau vietovių.
   </div>
 
 </section>
@@ -280,119 +254,366 @@ footer {
 
 <footer class="wrap">
   Duomenų šaltinis:
-  <a href="./Istoriniu_vietovardziu_sarasas.csv">
-    Istoriniu_vietovardziu_sarasas.csv
+  <a href="./Istoriniu_vietovardziu_list.csv">
+    Istoriniu_vietovardziu_list.csv
   </a>.
+  Žemėlapio pagrindas: © OpenStreetMap.
 </footer>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 
 <script>
 (() => {
-  const csvUrl = './Istoriniu_vietovardziu_sarasas.csv';
-  const resultsEl = document.getElementById('results');
-  const countEl = document.getElementById('count');
-  const searchEl = document.getElementById('search');
-  let allGroups = [];
 
-  // CSV parseris palaiko kabutėmis apgaubtus laukus ir kabliataškius.
-  function parseCSV(text) {
-    const rows = [];
-    let row = [], field = '', quoted = false;
-    for (let i = 0; i < text.length; i++) {
-      const ch = text[i];
-      if (quoted) {
-        if (ch === '"' && text[i + 1] === '"') { field += '"'; i++; }
-        else if (ch === '"') quoted = false;
-        else field += ch;
-      } else if (ch === '"') quoted = true;
-      else if (ch === ';') { row.push(field); field = ''; }
-      else if (ch === '\n') {
-        row.push(field.replace(/\r$/, ''));
-        if (row.some(value => value.trim() !== '')) rows.push(row);
-        row = []; field = '';
-      } else field += ch;
+"use strict";
+
+const map = L.map("map", {
+  preferCanvas:true
+}).setView([54.65,21],8);
+
+const osmLayer = L.tileLayer(
+  "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",
+  {
+    maxZoom:18,
+    attribution:
+      '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
+  }
+).addTo(map);
+
+// Pagrindinis QGIS Cloud GIS projektas KL14.
+// QGIS Cloud dokumentacijoje WMS adresas nurodomas formatu:
+// https://wms.qgiscloud.com/<username>/<mapname>
+// Aktyvūs sluoksniai paimti iš vartotojo pateikto KL14 žemėlapio URL.
+const gisWmsUrl = "https://wms.qgiscloud.com/Townames/KL14";
+const gisLayerNames = [
+  "Apskrities centras",
+  "Parapijos centras",
+  "Vietovė",
+  "Miškas",
+  "Mikrotoponimas",
+  "Piliakalnis",
+  "Jūros įlanka",
+  "Jūros kranto linija",
+  "Ežerai",
+  "Ežerų pavadinimai",
+  "Didelės upės",
+  "Upės",
+  "Palvės",
+  "Lietuvos siena",
+  "Lenkijos siena",
+  "ktowns copy copy!",
+  "upeskl_2!"
+];
+
+const gisLayer = L.tileLayer.wms(gisWmsUrl, {
+  layers: gisLayerNames.join(","),
+  styles: "",
+  format: "image/png",
+  transparent: true,
+  version: "1.1.1",
+  uppercase: true,
+  opacity: 0.9,
+  attribution: '<a href="https://qgiscloud.com/Townames/KL14/" target="_blank" rel="noopener">Townames · QGIS Cloud KL14</a>'
+});
+
+gisLayer.on("tileerror", event => {
+  console.error("QGIS Cloud KL14 WMS tile error:", event);
+});
+
+gisLayer.addTo(map);
+
+L.control.layers(
+  { "OpenStreetMap": osmLayer },
+  { "KL14 – pagrindinis GIS sluoksnis": gisLayer },
+  { collapsed:true }
+).addTo(map);
+
+let places = [];
+
+const markerLayer = L.layerGroup().addTo(map);
+
+const statusEl = document.getElementById("status");
+const results = document.getElementById("results");
+const count = document.getElementById("count");
+
+function status(message,kind) {
+  statusEl.textContent = message;
+  statusEl.className = "status" + (kind ? " " + kind : "");
+}
+
+/*
+  CSV struktūra:
+  ID;Istorinis_pavadinimas;LAT;LON
+
+  Visi vienodą ID turintys pavadinimai
+  sujungiami į vieną vietovę.
+*/
+
+function parseCSV(text) {
+
+  const lines = text
+    .replace(/^\uFEFF/,"")
+    .split(/\r?\n/);
+
+  const groups = new Map();
+
+  for(let i=1;i<lines.length;i++) {
+
+    if(!lines[i].trim()) continue;
+
+    const a = lines[i].split(";");
+
+    if(a.length < 4) continue;
+
+    const id = a[0].trim();
+    const name = a[1].trim();
+    const lat = Number(a[2].trim());
+    const lon = Number(a[3].trim());
+
+    if(
+      !id ||
+      !name ||
+      !Number.isFinite(lat) ||
+      !Number.isFinite(lon) ||
+      lat < -90 ||
+      lat > 90 ||
+      lon < -180 ||
+      lon > 180
+    ) continue;
+
+    if(!groups.has(id)) {
+      groups.set(id,{
+        id,
+        lat,
+        lon,
+        names:[],
+        seen:new Set()
+      });
     }
-    row.push(field.replace(/\r$/, ''));
-    if (row.some(value => value.trim() !== '')) rows.push(row);
-    return rows;
+
+    const place = groups.get(id);
+
+    if(!place.seen.has(name)) {
+      place.names.push(name);
+      place.seen.add(name);
+    }
   }
 
-  function render() {
-    const term = searchEl.value.trim().toLocaleLowerCase('lt');
-    const groups = allGroups.filter(group =>
-      !term || group.names.some(name => name.toLocaleLowerCase('lt').includes(term))
-    );
+  return [...groups.values()];
+}
 
-    countEl.textContent = `${groups.length.toLocaleString('lt-LT')} vietovių`;
-    if (!groups.length) {
-      resultsEl.className = 'empty';
-      resultsEl.textContent = term ? 'Pagal šią paiešką vietovardžių nerasta.' : 'CSV faile vietovardžių nerasta.';
+/*
+  Rezultatai pateikiami dviem stulpeliais.
+  Vienos vietovės pavadinimų variantai laikomi kartu.
+  ID ir koordinatės rezultatų sąraše nerodomi.
+*/
+
+function render(items) {
+
+  results.className = "";
+  results.replaceChildren();
+
+  if(!items.length) {
+    results.className = "empty";
+    results.textContent = "Šioje teritorijoje vietovardžių nerasta.";
+    count.textContent = "0 vietovių";
+    return;
+  }
+
+  count.textContent = items.length + " vietov.";
+
+  const columns = [[], []];
+  const rowCounts = [0, 0];
+
+  items.forEach(place => {
+    const target = rowCounts[0] <= rowCounts[1] ? 0 : 1;
+    columns[target].push(place);
+    rowCounts[target] += place.names.length;
+  });
+
+  const grid = document.createElement("div");
+  grid.className = "columns";
+
+  columns.forEach(groupList => {
+    const col = document.createElement("div");
+    col.className = "result-col";
+
+    groupList.forEach(place => {
+      const group = document.createElement("div");
+      group.className = "place-group";
+
+      place.names.forEach((name, index) => {
+        const el = document.createElement("div");
+        el.className = "entry" + (index === 0 ? " primary" : "");
+        el.textContent = name;
+        group.append(el);
+      });
+
+      col.append(group);
+    });
+
+    grid.append(col);
+  });
+
+  results.append(grid);
+}
+
+/*
+  CSV duomenų įkėlimas.
+*/
+
+fetch("./Istoriniu_vietovardziu_list.csv")
+
+.then(response => {
+
+  if(!response.ok) {
+    throw Error("HTTP " + response.status);
+  }
+
+  return response.text();
+
+})
+
+.then(text => {
+
+  places = parseCSV(text);
+
+  if(!places.length) {
+    throw Error("CSV faile nerasta tinkamų įrašų.");
+  }
+
+  // Erdvinis indeksas: ieškoma tik tuose 0,1° langeliuose,
+  // kurie kertasi su matomu žemėlapio plotu arba pasirinktu stačiakampiu.
+  const GRID_SIZE = 0.1;
+  const spatialIndex = new Map();
+
+  function cellKey(latCell, lonCell) {
+    return latCell + "," + lonCell;
+  }
+
+  places.forEach(place => {
+    const latCell = Math.floor(place.lat / GRID_SIZE);
+    const lonCell = Math.floor(place.lon / GRID_SIZE);
+    const key = cellKey(latCell, lonCell);
+    if(!spatialIndex.has(key)) spatialIndex.set(key, []);
+    spatialIndex.get(key).push(place);
+  });
+
+  function getPlacesInBounds(bounds) {
+    const south = Math.floor(bounds.getSouth() / GRID_SIZE);
+    const north = Math.floor(bounds.getNorth() / GRID_SIZE);
+    const west = Math.floor(bounds.getWest() / GRID_SIZE);
+    const east = Math.floor(bounds.getEast() / GRID_SIZE);
+    const found = [];
+
+    for(let latCell = south; latCell <= north; latCell++) {
+      for(let lonCell = west; lonCell <= east; lonCell++) {
+        const bucket = spatialIndex.get(cellKey(latCell, lonCell));
+        if(!bucket) continue;
+        bucket.forEach(place => {
+          if(bounds.contains([place.lat, place.lon])) found.push(place);
+        });
+      }
+    }
+
+    return found;
+  }
+
+  const bounds = L.latLngBounds(places.map(p => [p.lat,p.lon]));
+  map.fitBounds(bounds,{padding:[18,18]});
+
+  const MAX_VISIBLE_POINTS = 100;
+  const AUTO_LIST_LIMIT = 10;
+  const canvasRenderer = L.canvas({ padding: 0.5 });
+  let updateTimer = null;
+
+  function showEmpty(message, total) {
+    results.className = "empty";
+    results.textContent = message;
+    count.textContent = total + " vietovių";
+  }
+
+  function updateVisibleMarkers() {
+    markerLayer.clearLayers();
+
+    const visiblePlaces = getPlacesInBounds(map.getBounds());
+
+    if(visiblePlaces.length > MAX_VISIBLE_POINTS) {
+      showEmpty(
+        "Matomoje teritorijoje daugiau kaip 100 vietovių. Priartinkite žemėlapį.",
+        visiblePlaces.length
+      );
+      status(
+        "Matomoje teritorijoje yra " + visiblePlaces.length +
+        " vietovių. Priartinkite žemėlapį, kad liktų ne daugiau kaip 100."
+      );
       return;
     }
 
-    // Vietovių grupės pakaitomis paskirstomos į du stulpelius.
-    const columns = [[], []];
-    groups.forEach((group, index) => {
-      const block = document.createElement('div');
-      block.className = 'place-block';
-      group.names.forEach((name, nameIndex) => {
-        const entry = document.createElement('div');
-        entry.className = nameIndex === 0 ? 'entry primary' : 'entry';
-        entry.textContent = name;
-        block.appendChild(entry);
-      });
-      columns[index % 2].push(block);
+    visiblePlaces.forEach(place => {
+      L.circleMarker([place.lat, place.lon], {
+        renderer: canvasRenderer,
+        radius: 4,
+        color: "#315c72",
+        weight: 1,
+        fillColor: "#315c72",
+        fillOpacity: 0.8
+      })
+      .bindTooltip(place.names[0])
+      .addTo(markerLayer);
     });
 
-    resultsEl.className = 'columns';
-    resultsEl.replaceChildren();
-    columns.forEach(items => {
-      const col = document.createElement('div');
-      col.className = 'result-col';
-      items.forEach(item => col.appendChild(item));
-      resultsEl.appendChild(col);
-    });
-  }
-
-  async function loadCSV() {
-    try {
-      const response = await fetch(csvUrl, { cache: 'no-cache' });
-      if (!response.ok) throw new Error(`HTTP ${response.status}`);
-      const buffer = await response.arrayBuffer();
-      let text;
-      try { text = new TextDecoder('utf-8', { fatal: true }).decode(buffer); }
-      catch (_) { text = new TextDecoder('windows-1252').decode(buffer); }
-      const rows = parseCSV(text);
-      if (!rows.length) throw new Error('CSV failas tuščias.');
-
-      const header = rows.shift().map(value => value.trim());
-      const idIndex = header.indexOf('ID');
-      const nameIndex = header.indexOf('Istorinis_pavadinimas');
-      if (idIndex < 0 || nameIndex < 0) {
-        throw new Error('CSV faile nerasti stulpeliai ID ir Istorinis_pavadinimas.');
-      }
-
-      const byId = new Map();
-      rows.forEach(row => {
-        const id = (row[idIndex] || '').trim();
-        const name = (row[nameIndex] || '').trim();
-        if (!id || !name || id === '0' || name === 'Not associated with any town') return;
-        if (!byId.has(id)) byId.set(id, []);
-        const names = byId.get(id);
-        if (!names.includes(name)) names.push(name);
-      });
-
-      allGroups = Array.from(byId, ([id, names]) => ({ id, names }));
-      if (!allGroups.length) throw new Error('CSV faile nerasta tinkamų vietovardžių.');
-      render();
-    } catch (error) {
-      resultsEl.className = 'status error';
-      resultsEl.textContent = `Nepavyko įkelti vietovardžių CSV failo (${error.message}). Patikrinkite, ar Istoriniu_vietovardziu_sarasas.csv yra įkeltas į tą patį GitHub Pages aplanką kaip index.html.`;
-      countEl.textContent = 'Įkėlimo klaida';
+    if(visiblePlaces.length <= AUTO_LIST_LIMIT) {
+      visiblePlaces.sort((a,b) =>
+        a.names[0].localeCompare(b.names[0], "lt")
+      );
+      render(visiblePlaces);
+      status(
+        "Matomoje srityje yra " + visiblePlaces.length +
+        " vietovių. Pavadinimai rodomi dviem stulpeliais.",
+        "success"
+      );
+      return;
     }
+
+    showEmpty(
+      "Matomoje srityje yra daugiau kaip 10 vietovių. Priartinkite žemėlapį, kad pavadinimai būtų parodyti.",
+      visiblePlaces.length
+    );
+    status(
+      "Žemėlapyje rodoma " + visiblePlaces.length +
+      " vietovių. Pavadinimų sąrašas automatiškai atsiras, kai liks 10 arba mažiau."
+    );
   }
 
-  searchEl.addEventListener('input', render);
-  loadCSV();
+  function scheduleMarkerUpdate() {
+    clearTimeout(updateTimer);
+    updateTimer = setTimeout(updateVisibleMarkers, 150);
+  }
+
+  map.on("moveend zoomend", scheduleMarkerUpdate);
+  updateVisibleMarkers();
+
+  status(
+    "Įkelta " + places.length.toLocaleString("lt-LT") +
+    " skirtingų vietovių iš CSV."
+  );
+
+})
+
+.catch(error => {
+
+  console.error(error);
+
+  status(
+    "Nepavyko įkelti CSV: " +
+    error.message +
+    ". Patikrinkite, ar CSV ir index.html yra tame pačiame aplanke.",
+    "error"
+  );
+
+});
+
 })();
 </script>
 
