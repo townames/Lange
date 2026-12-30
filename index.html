@@ -678,25 +678,66 @@ fetch("./Istoriniu_vietovardziu_list.csv")
 
   map.fitBounds(bounds,{padding:[18,18]});
 
-  places.forEach(place => {
 
-    L.circleMarker(
-      [place.lat,place.lon],
-      {
-        renderer:L.canvas(),
-        radius:2.4,
-        color:"#315c72",
-        weight:1,
-        fillColor:"#315c72",
-        fillOpacity:.7
-      }
-    )
-    .bindTooltip(
-      place.names[0] + " (ID " + place.id + ")"
-    )
-    .addTo(markerLayer);
 
-  });
+ // Žemėlapyje rodome taškus tik tada,
+  // kai matomoje teritorijoje yra ne daugiau kaip 100 vietovių.
+
+  const MAX_VISIBLE_POINTS = 100;
+  const canvasRenderer = L.canvas({ padding: 0.5 });
+
+  function updateVisibleMarkers() {
+
+    markerLayer.clearLayers();
+
+    const bounds = map.getBounds();
+
+    const visiblePlaces = places.filter(place =>
+      bounds.contains([place.lat, place.lon])
+    );
+
+    if (visiblePlaces.length > MAX_VISIBLE_POINTS) {
+      status(
+        "Matomoje teritorijoje yra " +
+        visiblePlaces.length +
+        " vietovių. Priartinkite žemėlapį, kad liktų ne daugiau kaip 100."
+      );
+      return;
+    }
+
+    visiblePlaces.forEach(place => {
+
+      L.circleMarker(
+        [place.lat, place.lon],
+        {
+          renderer: canvasRenderer,
+          radius: 4,
+          color: "#315c72",
+          weight: 1,
+          fillColor: "#315c72",
+          fillOpacity: 0.8
+        }
+      )
+      .bindTooltip(
+        place.names[0] + " (ID " + place.id + ")"
+      )
+      .addTo(markerLayer);
+
+    });
+
+    status(
+      "Žemėlapyje rodoma " +
+      visiblePlaces.length +
+      " vietovių."
+    );
+  }
+
+  map.on("moveend zoomend", updateVisibleMarkers);
+
+  updateVisibleMarkers();
+
+
+  
 
   status(
     "Įkelta " +
