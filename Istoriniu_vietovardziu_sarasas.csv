@@ -1339,7 +1339,7 @@
 410;Kraupischkehmen Kr. Tilsit-Ragnit;54.8503;22.1219;1
 410;Kraupischkenen;54.8503;22.1219;0
 411;Insterweide;54.8769;22.1345;?
-411;Laugallen Ksp. Kraupischken;54.8769;22.1345;?
+411;Laugallen Ksp. Kraupischken;54.8769;22.1345;1
 412;Ivenberg Kr. Schloßberg;54.8279;22.2713;?
 412;Iwenberg Kr. Schloßberg;54.8279;22.2713;?
 413;Iwenheide;55.0851;21.4283;?
@@ -2204,8 +2204,8 @@
 49274;Albrechtsrode;54.3953;22.6793;?
 49274;Groß Kuiken;54.3953;22.6793;?
 49274;Kuicken;54.3953;22.6793;?
-49274;Kuiken Ksp. Schittkehmen;54.3953;22.6793;?
-49274;Kuiken Ksp. Szittkehmen;54.3953;22.6793;?
+49274;Kuiken Ksp. Schittkehmen;54.3953;22.6793;1
+49274;Kuiken Ksp. Szittkehmen;54.3953;22.6793;1
 49275;Albrechtsrode, Försterei;54.4027;22.691;0
 49275;Klein Kuiken;54.4027;22.691;0
 49275;Kuiken Kr. Goldap (Försterei);54.4027;22.691;1
@@ -3702,7 +3702,7 @@
 49830;Babckenn;53.9041;22.4864;?
 49830;Babeck;53.9041;22.4864;?
 49830;Babigk;53.9041;22.4864;?
-49830;Babken Ksp. Gonsken;53.9041;22.4864;?
+49830;Babken Ksp. Gonsken;53.9041;22.4864;1
 49830;Babki Gąseckie;53.9041;22.4864;?
 49831;Babenten;53.6745;21.2614;0
 49831;Babienten;53.6745;21.2614;1
@@ -3845,7 +3845,7 @@
 49869;Ballenau;54.3224;22.2409;?
 49869;Ballupen;54.3224;22.2409;?
 49869;Ballupöhnen;54.3224;22.2409;?
-49869;Ballupönen Ksp. Goldap;54.3224;22.2409;?
+49869;Ballupönen Ksp. Goldap;54.3224;22.2409;1
 49869;Bałupiany;54.3224;22.2409;?
 49869;Prachersdorf;54.3224;22.2409;?
 49869;Ubaggen;54.3224;22.2409;?
@@ -4513,7 +4513,7 @@
 50079;Pietzarcken;54.1033;21.8041;0
 50079;Pietzarken;54.1033;21.8041;1
 50079;Piezarken;54.1033;21.8041;0
-50080;Abbau Neumann Kr. Rastenburg, Ksp. Drengfurth;54.2316;21.5556;?
+50080;Abbau Neumann Kr. Rastenburg, Ksp. Drengfurth;54.2316;21.5556;1
 50080;Bergensee Kr. Rastenburg;54.2316;21.5556;?
 50081;Bergental Kr. Insterburg;54.7094;21.896;0
 50081;Camszarden;54.7094;21.896;0
@@ -4995,7 +4995,7 @@
 50227;Kustamikowo;54.4152;20.7992;0
 50227;Кустамиково;54.4152;20.7992;0
 50228;Berszienen Kr. Insterburg, Gem. Birkenhof;54.829;21.8295;?
-50228;Berszienen Ksp. Aulowönen;54.829;21.8295;?
+50228;Berszienen Ksp. Aulowönen;54.829;21.8295;1
 50228;Birkenhof Kr. Insterburg;54.829;21.8295;?
 50228;Ogonkowo;54.829;21.8295;?
 50228;Огоньково;54.829;21.8295;?
@@ -5003,7 +5003,7 @@
 50230;Abbau Neumann Kr. Samland;54.9162;20.0272;?
 50230;Birkenhof Kr. Samland;54.9162;20.0272;?
 50231;Birckenfeldt;54.8295;22.3934;?
-50231;Birkenfelde Ksp. Mallwischken;54.8295;22.3934;?
+50231;Birkenfelde Ksp. Mallwischken;54.8295;22.3934;1
 50231;Birkenfelde, Gem. Birkenhof Kr. Schloßberg;54.8295;22.3934;?
 50231;Birkenhof Kr. Schloßberg;54.8295;22.3934;?
 50232;Armejskoe;54.8198;21.3387;0
@@ -5191,7 +5191,7 @@
 50283;Bittkau;54.2269;22.5161;0
 50283;Bittkau (Ostpr.);54.2269;22.5161;0
 50283;Bittkowen;54.2269;22.5161;1
-50284;Abschruten Ksp. Mallwischken;54.7459;22.2677;?
+50284;Abschruten Ksp. Mallwischken;54.7459;22.2677;1
 50284;Abschruthen;54.7459;22.2677;?
 50284;Bitzingen;54.7459;22.2677;?
 50284;Pettschincken;54.7459;22.2677;?
@@ -7264,7 +7264,7 @@
 50999;Dmussy;53.6435;22.1963;0
 50999;Dmusy;53.6435;22.1963;0
 51;Amtal;55.0614;21.7262;?
-51;Baltruscheiten Ksp. Heinrichswalde;55.0614;21.7262;?
+51;Baltruscheiten Ksp. Heinrichswalde;55.0614;21.7262;1
 510;Budwethen Kr. Elchniederung, Ksp. Kreuzingen;54.9107;21.585;1
 510;Budwethen Ksp. Skaisgirren;54.9107;21.585;0
 510;Kleingründann;54.9107;21.585;0
@@ -7868,12 +7868,12 @@
 51189;Dublienen;54.1435;21.275;?
 51189;Dublinen;54.1435;21.275;?
 51189;Dubliny;54.1435;21.275;?
-51190;Duden Ksp. Schillehnen;54.864;22.7066;?
+51190;Duden Ksp. Schillehnen;54.864;22.7066;1
 51190;Dudenfelde;54.864;22.7066;?
 51190;Nowopawlowka;54.864;22.7066;?
 51190;Новопавловка;54.864;22.7066;?
 51191;Denissowo;54.7556;22.4449;?
-51191;Duden Ksp. Kussen;54.7556;22.4449;?
+51191;Duden Ksp. Kussen;54.7556;22.4449;1
 51191;Dudenwalde;54.7556;22.4449;?
 51191;Денисово;54.7556;22.4449;?
 51192;Doyen;54.3292;21.3687;1
@@ -8046,7 +8046,7 @@
 51248;Chlebnikowo;54.937;22.4611;?
 51248;Ebertann;54.937;22.4611;?
 51248;Schillenincken;54.937;22.4611;?
-51248;Schilleningken Ksp. Lasdehnen;54.937;22.4611;?
+51248;Schilleningken Ksp. Lasdehnen;54.937;22.4611;1
 51248;Хлебниково;54.937;22.4611;?
 51250;Ebhardtshof;53.6034;22.0959;?
 51250;Kommorowen;53.6034;22.0959;?
@@ -8166,8 +8166,8 @@
 51284;Eichbruch;54.8233;22.5587;?
 51284;Luschskoe;54.8233;22.5587;?
 51284;Uschballen;54.8233;22.5587;?
-51284;Uschballen Ksp. Pillkallen;54.8233;22.5587;?
-51284;Uszballen Ksp. Pillkallen;54.8233;22.5587;?
+51284;Uschballen Ksp. Pillkallen;54.8233;22.5587;1
+51284;Uszballen Ksp. Pillkallen;54.8233;22.5587;1
 51284;Лужское;54.8233;22.5587;?
 51285;Dębniak;53.6078;18.8953;0
 51285;Eichbusch;53.6078;18.8953;1
@@ -8775,7 +8775,7 @@
 51497;Zawadden;53.8614;21.6836;0
 51498;Erlenflet;54.4923;21.8481;?
 51498;Nowosselje;54.4923;21.8481;?
-51498;Tarputschen Ksp. Ballethen;54.4923;21.8481;?
+51498;Tarputschen Ksp. Ballethen;54.4923;21.8481;1
 51498;Новоселье;54.4923;21.8481;?
 51499;Erlenfließ;54.8507;21.5001;0
 51499;Groß Elxnopoenen;54.8507;21.5001;0
@@ -9681,7 +9681,7 @@
 51808;Friedberg;54.1742;22.3049;?
 51808;Golluben;54.1742;22.3049;?
 51808;Gollubien;54.1742;22.3049;?
-51808;Gollubien Ksp. Czychen;54.1742;22.3049;?
+51808;Gollubien Ksp. Czychen;54.1742;22.3049;1
 51808;Golubie Wężewskie;54.1742;22.3049;?
 51808;Groß Gollubien;54.1742;22.3049;?
 51809;Friedeck;54.3488;21.8432;1
@@ -10665,7 +10665,7 @@
 52156;Georgenfelde Kr. Gerdauen;54.4068;21.4048;1
 52156;Oserki;54.4068;21.4048;0
 52156;Озерки;54.4068;21.4048;0
-52158;Abbau Lemke Kr. Rastenburg, Ksp. Rastenburg;54.0579;21.3602;?
+52158;Abbau Lemke Kr. Rastenburg, Ksp. Rastenburg;54.0579;21.3602;1
 52158;Georgenfelde Kr. Rastenburg;54.0579;21.3602;?
 52158;Wymiary;54.0579;21.3602;?
 52160;Baragin;54.4104;21.4341;0
@@ -13352,8 +13352,8 @@
 52921;Grünberg Stadtkr. Allenstein;53.7919;20.523;?
 52925;Archangelskoe;54.7399;22.0031;?
 52925;Berschienen;54.7399;22.0031;?
-52925;Berschienen Ksp. Pelleningken;54.7399;22.0031;?
-52925;Berszienen Ksp. Pelleningken;54.7399;22.0031;?
+52925;Berschienen Ksp. Pelleningken;54.7399;22.0031;1
+52925;Berszienen Ksp. Pelleningken;54.7399;22.0031;1
 52925;Berszinen;54.7399;22.0031;?
 52925;Bertschienen;54.7399;22.0031;?
 52925;Berzynen;54.7399;22.0031;?
@@ -14133,8 +14133,8 @@
 53166;Sokollen;54.26;22.1745;1
 53166;Sokoły;54.26;22.1745;0
 53167;Hainort;54.769;22.441;?
-53167;Petczingken Ksp. Pillkallen;54.769;22.441;?
-53167;Petzingken Ksp. Pillkallen;54.769;22.441;?
+53167;Petczingken Ksp. Pillkallen;54.769;22.441;1
+53167;Petzingken Ksp. Pillkallen;54.769;22.441;1
 53167;Pskowskoe ;54.769;22.441;?
 53167;Псковское;54.769;22.441;?
 53171;Halbedorff;54.3174;20.4343;0
@@ -16747,7 +16747,7 @@
 54028;Kalkfelde;54.7997;21.5448;?
 54028;Luschki ;54.7997;21.5448;?
 54028;Лужки;54.7997;21.5448;?
-54029;Gollubien Ksp. Treuburg;54.0984;22.456;?
+54029;Gollubien Ksp. Treuburg;54.0984;22.456;1
 54029;Golubki;54.0984;22.456;?
 54029;Kalkhof;54.0984;22.456;?
 54030;Aschkelaucken;54.4236;22.6202;0
@@ -17207,7 +17207,7 @@
 54150;Abbau Mensing;53.4653;20.7442;0
 54150;Karlsberg Kr. Neidenburg;53.4653;20.7442;1
 54150;Mędrzyki;53.4653;20.7442;0
-54151;Abbau Neumann Kr. Rastenburg, Ksp. Rastenburg;54.084;21.3488;?
+54151;Abbau Neumann Kr. Rastenburg, Ksp. Rastenburg;54.084;21.3488;1
 54151;Karlsberg Kr. Rastenburg;54.084;21.3488;?
 54151;Suchodęby;54.084;21.3488;?
 54153;Carlsburg;54.3349;21.5351;0
@@ -17950,7 +17950,7 @@
 54381;Murawjowo;54.7672;22.2916;0
 54381;Муравьёво;54.7672;22.2916;0
 54382;Kiefernheide;53.7531;22.3838;?
-54382;Schikorren Ksp. Ostrokollen;53.7531;22.3838;?
+54382;Schikorren Ksp. Ostrokollen;53.7531;22.3838;1
 54382;Schikorren, Gem. Kiefernheide;53.7531;22.3838;?
 54382;Sikory Ostrokolskie;53.7531;22.3838;?
 54383;Kiefernhorst;55.0275;22.5949;0
@@ -19865,8 +19865,8 @@
 55117;Kleinhensken;54.7754;22.4324;0
 55118;Kleinheyde;54.7805;20.5995;?
 55119;Eschernick;54.8065;22.6218;?
-55119;Jodschen Ksp. Willuhnen;54.8065;22.6218;?
-55119;Jodszen Ksp. Willuhnen;54.8065;22.6218;?
+55119;Jodschen Ksp. Willuhnen;54.8065;22.6218;1
+55119;Jodszen Ksp. Willuhnen;54.8065;22.6218;1
 55119;Jodtschen;54.8065;22.6218;?
 55119;Klein Jodszen;54.8065;22.6218;?
 55119;Kleinhildesheim;54.8065;22.6218;?
@@ -20172,7 +20172,7 @@
 55190;Meschkulauken;54.7012;22.5864;0
 55190;Meschlauken;54.7012;22.5864;0
 55190;Sziaginney;54.7012;22.5864;0
-55191;Ackmonienen Ksp. Pillupönen;54.5137;22.689;?
+55191;Ackmonienen Ksp. Pillupönen;54.5137;22.689;1
 55191;Agmannischkenn;54.5137;22.689;?
 55191;Agminischke;54.5137;22.689;?
 55191;Kleinschloßbach;54.5137;22.689;?
@@ -23223,7 +23223,7 @@
 56118;Wittiger;54.7637;22.2512;0
 56118;Жигулёво;54.7637;22.2512;0
 56119;Babcken;54.0883;22.5091;?
-56119;Babken Ksp. Treuburg;54.0883;22.5091;?
+56119;Babken Ksp. Treuburg;54.0883;22.5091;1
 56119;Babki Oleckie;54.0883;22.5091;?
 56119;Bapken;54.0883;22.5091;?
 56119;Legenquell;54.0883;22.5091;?
@@ -23997,8 +23997,8 @@
 56354;Nebotkehmen;54.9645;22.4033;?
 56354;Nebuttkehmen;54.9645;22.4033;?
 56354;Poljanskoe;54.9645;22.4033;?
-56354;Uschballen Ksp. Lasdehnen;54.9645;22.4033;?
-56354;Uszballen Ksp. Lasdehnen;54.9645;22.4033;?
+56354;Uschballen Ksp. Lasdehnen;54.9645;22.4033;1
+56354;Uszballen Ksp. Lasdehnen;54.9645;22.4033;1
 56354;Полянское;54.9645;22.4033;?
 56355;Kalwellen;54.965;22.3828;?
 56355;Lindnershorst, Försterei;54.965;22.3828;?
@@ -26311,7 +26311,7 @@
 57096;Заречье;54.6085;21.9781;0
 57097;Dannelatzken;54.8179;22.8191;?
 57097;Moormühle;54.8179;22.8191;?
-57097;Paplienen Ksp. Schirwindt;54.8179;22.8191;?
+57097;Paplienen Ksp. Schirwindt;54.8179;22.8191;1
 57097;Paplienen, Gem. Moormühle;54.8179;22.8191;?
 57098;Moorvogtei Alt Heidlauken;55.0048;21.3942;?
 57098;Moorvogtei Wiepenheide;55.0048;21.3942;?
@@ -26328,7 +26328,7 @@
 57101;Moorwiese Kr. Schloßberg;54.7759;22.6067;0
 57102;Buddupöhnen;54.8745;22.8274;?
 57102;Budupöhnen;54.8745;22.8274;?
-57102;Budupönen Ksp. Schirwindt;54.8745;22.8274;?
+57102;Budupönen Ksp. Schirwindt;54.8745;22.8274;1
 57102;Moosbach (Ostpr.);54.8745;22.8274;?
 57102;Szillischken;54.8745;22.8274;?
 57102;Zillischken;54.8745;22.8274;?
@@ -28879,7 +28879,7 @@
 58103;Ostdorf (Ostpr.);54.8115;22.8697;?
 58103;Samarskoe;54.8115;22.8697;?
 58103;Schillenincken;54.8115;22.8697;?
-58103;Schilleningken Ksp. Schirwindt;54.8115;22.8697;?
+58103;Schilleningken Ksp. Schirwindt;54.8115;22.8697;1
 58103;Самарское ;54.8115;22.8697;?
 58104;Niziny;53.6836;19.7981;0
 58104;Ostende;53.6836;19.7981;1
@@ -29902,11 +29902,11 @@
 58444;Petkuhnen;54.7166;21.3186;0
 58444;Pettkuhnen;54.7166;21.3186;1
 58444;Дальнее ;54.7166;21.3186;0
-58445;Petczingken Ksp. Groß Warningken;54.7427;22.7053;?
+58445;Petczingken Ksp. Groß Warningken;54.7427;22.7053;1
 58445;Petschinken;54.7427;22.7053;?
 58445;Petzingen;54.7427;22.7053;?
-58445;Petzingken Ksp. Groß Warningken;54.7427;22.7053;?
-58445;Petzingken Ksp. Schirwindt;54.7427;22.7053;?
+58445;Petzingken Ksp. Groß Warningken;54.7427;22.7053;1
+58445;Petzingken Ksp. Schirwindt;54.7427;22.7053;1
 58445;Picktschincken;54.7427;22.7053;?
 58445;Picktschingcken;54.7427;22.7053;?
 58445;Pietschinicken;54.7427;22.7053;?
@@ -33933,7 +33933,7 @@
 59646;Berestowoe;54.9523;22.5731;?
 59646;Budupöhnen;54.9523;22.5731;?
 59646;Budupöhnen-Tellitzkehmen;54.9523;22.5731;?
-59646;Budupönen Ksp. Lasdehnen;54.9523;22.5731;?
+59646;Budupönen Ksp. Lasdehnen;54.9523;22.5731;1
 59646;Sandhöhe;54.9523;22.5731;?
 59646;Tellitzkehmen;54.9523;22.5731;?
 59646;Берестовое;54.9523;22.5731;?
@@ -34100,7 +34100,7 @@
 59701;Saubucht;54.5755;21.583;1
 59702;Luschki;54.4572;21.7119;?
 59702;Sauckenhof;54.4572;21.7119;?
-59702;Tarputschen Ksp. Trempen;54.4572;21.7119;?
+59702;Tarputschen Ksp. Trempen;54.4572;21.7119;1
 59702;Лужки;54.4572;21.7119;?
 59703;Sauden;53.5903;20.2658;1
 59703;Sudwa;53.5903;20.2658;0
@@ -35752,7 +35752,7 @@
 60210;Schrötterswalde;53.6933;19.5657;0
 60212;Schraben;54.8189;21.8521;0
 60212;Schruben;54.8189;21.8521;1
-60213;Abschruten Ksp. Willuhnen;54.7745;22.6419;?
+60213;Abschruten Ksp. Willuhnen;54.7745;22.6419;1
 60213;Abschruthen;54.7745;22.6419;?
 60213;Abschrutten;54.7745;22.6419;?
 60213;Schruten;54.7745;22.6419;?
@@ -36376,7 +36376,7 @@
 60398;Seeberg Kr. Goldap;54.3807;22.2351;1
 60398;Малое Кузнецово;54.3807;22.2351;0
 604;Lauxargen;54.8895;22.1832;?
-604;Lepalothen Ksp. Budwethen;54.8895;22.1832;?
+604;Lepalothen Ksp. Budwethen;54.8895;22.1832;1
 604;Lindenweiler;54.8895;22.1832;?
 604;Scherbakowo / Bobry;54.8895;22.1832;?
 604;Щербаково;54.8895;22.1832;?
@@ -36639,7 +36639,7 @@
 60462;Seinsheim;53.313;20.474;?
 60462;Stare Borowe;53.313;20.474;?
 60463;Daupelken (Ort);54.6789;21.6825;?
-60463;Daupelken Ksp. Berschkallen;54.6789;21.6825;?
+60463;Daupelken Ksp. Berschkallen;54.6789;21.6825;1
 60463;Daupölcken;54.6789;21.6825;?
 60463;Kasanzewo;54.6789;21.6825;?
 60463;Seitenbach (Ostpr.);54.6789;21.6825;?
@@ -38952,12 +38952,12 @@
 61190;Schaluppen;54.5787;21.4887;0
 61190;Szallupchen;54.5787;21.4887;1
 61190;Szalupchen;54.5787;21.4887;0
-61193;Szameitkehmen, Ksp. Plaschken;55.2313;21.7004;?
+61193;Szameitkehmen, Ksp. Plaschken;55.2313;21.7004;1
 61193;Žemaitkiemis;55.2313;21.7004;?
 61194;Chatoul Mauritz;55.4221;21.4701;?
 61194;Chatoul Rosenberg;55.4221;21.4701;?
 61194;Szameitkehmen bei Koadjuthen;55.4221;21.4701;?
-61194;Szameitkehmen, Ksp. Saugen;55.4221;21.4701;?
+61194;Szameitkehmen, Ksp. Saugen;55.4221;21.4701;1
 61194;Žemaitkiemis;55.4221;21.4701;?
 61196;Klein Scharde;55.6541;21.2005;0
 61196;Labrenzischken;55.6541;21.2005;0
@@ -39336,7 +39336,7 @@
 61299;Taulensee;53.5062;20.004;1
 61299;Tułodziad;53.5062;20.004;0
 613;Druschinino / Nikitino;54.9686;22.1213;?
-613;Lepalothen Ksp. Ragnit;54.9686;22.1213;?
+613;Lepalothen Ksp. Ragnit;54.9686;22.1213;1
 613;Loten;54.9686;22.1213;?
 613;Дружинино;54.9686;22.1213;?
 61301;Jahn Tautkus;55.3114;21.6974;0
@@ -39727,10 +39727,10 @@
 61433;Lengwetschen;54.4617;21.882;1
 61433;Tiefenhagen;54.4617;21.882;0
 61433;Андреевка;54.4617;21.882;0
-61434;Eschergallen Ksp. Gawaiten;54.4248;22.2971;?
+61434;Eschergallen Ksp. Gawaiten;54.4248;22.2971;1
 61434;Essergallen;54.4248;22.2971;?
 61434;Eßergallen;54.4248;22.2971;?
-61434;Eszergallen Ksp. Gawaiten;54.4248;22.2971;?
+61434;Eszergallen Ksp. Gawaiten;54.4248;22.2971;1
 61434;Rutschejki;54.4248;22.2971;?
 61434;Tiefenort (Ostpr.);54.4248;22.2971;?
 61434;Ручейки;54.4248;22.2971;?
@@ -40773,8 +40773,8 @@
 61795;Prawdowen;53.8037;21.5541;1
 61795;Prawdowo;53.8037;21.5541;0
 61795;Wahrendorf;53.8037;21.5541;0
-61796;Rostken Ksp. Baitkowen;53.7601;22.2754;?
-61796;Rostken Ksp. Lyck;53.7601;22.2754;?
+61796;Rostken Ksp. Baitkowen;53.7601;22.2754;1
+61796;Rostken Ksp. Lyck;53.7601;22.2754;1
 61796;Rostki Bajtkowskie;53.7601;22.2754;?
 61796;Waiblingen (Ostpr.);53.7601;22.2754;?
 61797;Radzewo;53.6579;21.7592;?
@@ -41866,7 +41866,7 @@
 62193;Jakubowo;53.4081;20.0523;?
 62193;Wellhausen;53.4081;20.0523;?
 62194;Schikoren;53.9082;22.2783;?
-62194;Schikorren Ksp. Stradaunen;53.9082;22.2783;?
+62194;Schikorren Ksp. Stradaunen;53.9082;22.2783;1
 62194;Schikorren, Gem. Wellheim;53.9082;22.2783;?
 62194;Sikory Juskie;53.9082;22.2783;?
 62194;Wellheim;53.9082;22.2783;?
@@ -41892,7 +41892,7 @@
 62198;Wundilauches Feld;54.5541;20.2109;0
 62199;Wenden (Ostpr.), Försterei und Waldhaus;54.173;21.4414;?
 62199;Winda;54.173;21.4414;?
-622;Laugallen Ksp. Jurgaitschen;54.9162;21.8163;?
+622;Laugallen Ksp. Jurgaitschen;54.9162;21.8163;1
 622;Martinsrode;54.9162;21.8163;?
 62200;Wenden;54.1615;21.3982;1
 62200;Wenden (Ostpr.);54.1615;21.3982;0
@@ -43020,7 +43020,7 @@
 62556;Brunisch;54.2747;22.4439;0
 62556;Wittichsfelde;54.2747;22.4439;1
 62558;Ballupöhnen;54.4826;22.4466;?
-62558;Ballupönen Ksp. Tollmingkehmen;54.4826;22.4466;?
+62558;Ballupönen Ksp. Tollmingkehmen;54.4826;22.4466;1
 62558;Baltrupenen;54.4826;22.4466;?
 62558;Baltuppen;54.4826;22.4466;?
 62558;Dubowaja Roscha;54.4826;22.4466;?
@@ -43756,9 +43756,9 @@
 62831;Zweihuben;54.7615;22.711;0
 62833;Äschenbruch;54.2914;22.5962;?
 62833;Eschergallen;54.2914;22.5962;?
-62833;Eschergallen Ksp. Dubeningken;54.2914;22.5962;?
+62833;Eschergallen Ksp. Dubeningken;54.2914;22.5962;1
 62833;Essergallen;54.2914;22.5962;?
-62833;Eszergallen Ksp. Dubeningken;54.2914;22.5962;?
+62833;Eszergallen Ksp. Dubeningken;54.2914;22.5962;1
 62833;Ilgaescherey;54.2914;22.5962;?
 62833;Kepeitschen;54.2914;22.5962;?
 62833;Keppeitschen;54.2914;22.5962;?
@@ -44206,11 +44206,11 @@
 724;Анисимово;54.9516;22.0455;0
 725;Petersfelde (Ostpr.);55.0209;21.9326;?
 725;Petratken;55.0209;21.9326;?
-725;Petratschen Ksp. Ragnit;55.0209;21.9326;?
+725;Petratschen Ksp. Ragnit;55.0209;21.9326;1
 726;Petersmoor;54.8762;21.9279;?
 726;Petraitschen;54.8762;21.9279;?
-726;Petratschen Ksp. Schillen;54.8762;21.9279;?
-726;Petratschen Ksp. Szillen;54.8762;21.9279;?
+726;Petratschen Ksp. Schillen;54.8762;21.9279;1
+726;Petratschen Ksp. Szillen;54.8762;21.9279;1
 726;Pettraitschen;54.8762;21.9279;?
 726;Tuschinskoe ;54.8762;21.9279;?
 726;Тушинское;54.8762;21.9279;?
@@ -44414,12 +44414,12 @@
 790;Raudondvaris;55.0985;22.1211;0
 790;Rothof Kr. Tilsit-Ragnit;55.0985;22.1211;1
 791;Rucken Kr. Tilsit-Ragnit;54.833;22.0446;1
-792;Rucken Ksp. Groß Friedrichsdorf;55.0149;21.6067;?
+792;Rucken Ksp. Groß Friedrichsdorf;55.0149;21.6067;1
 792;Ruckenfeld;55.0149;21.6067;?
 792;Zalessowo ;55.0149;21.6067;?
 792;Залесово ;55.0149;21.6067;?
 793;Kurgan ;55.0946;21.3518;?
-793;Rucken Ksp. Lappienen;55.0946;21.3518;?
+793;Rucken Ksp. Lappienen;55.0946;21.3518;1
 793;Ruckenhagen;55.0946;21.3518;?
 793;Ruggen;55.0946;21.3518;?
 793;Rugken;55.0946;21.3518;?
@@ -44641,7 +44641,7 @@
 85;Augustwilken;55.2091;22.1322;0
 85;Aukstewilken;55.2091;22.1322;0
 85;Aukštvilkiai;55.2091;22.1322;0
-850;Abschruten Ksp. Budwethen;54.9072;22.2392;?
+850;Abschruten Ksp. Budwethen;54.9072;22.2392;1
 850;Abschruthen;54.9072;22.2392;?
 850;Medowoe / Zabrodino;54.9072;22.2392;?
 850;Schroten;54.9072;22.2392;?
@@ -44730,8 +44730,8 @@
 871;Sziebardten;54.8448;22.0101;0
 871;Sziebarten;54.8448;22.0101;1
 871;Sziebarthen;54.8448;22.0101;0
-872;Lepalothen Ksp. Schillen;54.8942;21.8587;?
-872;Lepalothen Ksp. Szillen;54.8942;21.8587;?
+872;Lepalothen Ksp. Schillen;54.8942;21.8587;1
+872;Lepalothen Ksp. Szillen;54.8942;21.8587;1
 872;Ochotnitschje ;54.8942;21.8587;?
 872;Siebenkirchberg;54.8942;21.8587;?
 872;Охотничье;54.8942;21.8587;?
