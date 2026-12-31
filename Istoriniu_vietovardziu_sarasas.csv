@@ -2307,7 +2307,7 @@
 49311;Łyna;53.4421;20.4152;0
 49312;Abbau Buchsteiner;54.4733;21.3186;0
 49312;Allendorfshof;54.4733;21.3186;1
-49313;Allenstein,  Kreisstadt;53.7821;20.4823;?
+49313;Allenstein, Kreisstadt;53.7821;20.4823;1
 49313;Olsztyn;53.7821;20.4823;?
 49316;Allmoyen;53.8651;21.0746;1
 49316;Almoyen;53.8651;21.0746;0
@@ -3094,7 +3094,7 @@
 49616;Angelika;54.2429;21.2368;1
 49616;Anielin;54.2429;21.2368;0
 49617;Anger;54.2721;21.0129;1
-49618;Angerapp,  Kreisstadt;54.4116;22.0139;0
+49618;Angerapp, Kreisstadt;54.4116;22.0139;1
 49618;Darckehmen;54.4116;22.0139;0
 49618;Dargekiem;54.4116;22.0139;0
 49618;Dargekinn;54.4116;22.0139;0
@@ -3122,7 +3122,7 @@
 49622;Lenkaitschen;54.627;21.9292;0
 49622;Lenkeitschen;54.627;21.9292;1
 49622;Аистово;54.627;21.9292;0
-49623;Angerburg,  Kreisstadt;54.214;21.745;0
+49623;Angerburg, Kreisstadt;54.214;21.745;1
 49623;Neuendorf Kr. Angerburg;54.214;21.745;1
 49623;Węgorzewo;54.214;21.745;0
 49624;Angerburg Kr. Treuburg;54.049;22.4212;1
@@ -4152,7 +4152,7 @@
 49968;Bartthen;54.7067;20.9227;0
 49968;Jablonowka;54.7067;20.9227;0
 49968;Яблоновка;54.7067;20.9227;0
-49970;Bartenstein,  Kreisstadt;54.2531;20.8154;0
+49970;Bartenstein, Kreisstadt;54.2531;20.8154;1
 49970;Bartoszyce;54.2531;20.8154;0
 49970;Rosental;54.2531;20.8154;1
 49973;Barten;54.7031;20.9238;1
@@ -5133,7 +5133,7 @@
 50267;Sątopy-Samulewo;54.0773;21.0413;0
 50268;Bischburg;53.8647;20.9589;?
 50268;Bischofsberg;53.8647;20.9589;?
-50268;Bischofsburg,  Kreisstadt;53.8647;20.9589;?
+50268;Bischofsburg, Kreisstadt;53.8647;20.9589;1
 50268;Biskupiec Reszelski;53.8647;20.9589;?
 50269;Bischofsburg, Forstamt und Oberförsterei;53.8861;20.9858;0
 50269;Biskupiec;53.8861;20.9858;0
@@ -5890,7 +5890,7 @@
 50495;Nowosady;54.2838;22.2884;0
 50496;Braniewo;54.3833;19.8265;?
 50496;Braunsberg a. d. Passarge;54.3833;19.8265;?
-50496;Braunsberg,  Kreisstadt;54.3833;19.8265;?
+50496;Braunsberg, Kreisstadt;54.3833;19.8265;1
 505;Kleindünen;55.2223;21.426;0
 505;Matz Hans Sanden;55.2223;21.426;0
 505;Matz Nauseeden;55.2223;21.426;0
@@ -8014,7 +8014,7 @@
 51238;Измайлово;54.8438;22.5286;0
 51239;Budwity;53.9267;19.6757;?
 51239;Ebenhöh;53.9267;19.6757;?
-51240;Ebenrode,  Kreisstadt;54.633;22.5751;0
+51240;Ebenrode, Kreisstadt;54.633;22.5751;1
 51240;Nesterow;54.633;22.5751;0
 51240;Stallopenen;54.633;22.5751;0
 51240;Stallopenn;54.633;22.5751;0
@@ -8512,7 +8512,7 @@
 51394;Ekritten;54.848;20.4402;1
 51394;Wetrowo;54.848;20.4402;0
 51394;Ветрово;54.848;20.4402;0
-51395;Elbing,  Kreisstadt;54.1606;19.4047;?
+51395;Elbing, Kreisstadt;54.1606;19.4047;1
 51395;Elbląg;54.1606;19.4047;?
 51396;Elbinger Fahrwasser Kr. Elbing;54.2355;19.3631;1
 51397;Elchdorf;54.8253;20.3483;1
@@ -10746,7 +10746,7 @@
 52182;Georgshöhe;54.8394;20.4663;1
 52182;Zasitnoe;54.8394;20.4663;0
 52182;Зашитное;54.8394;20.4663;0
-52183;Gerdauen,  Kreisstadt;54.3625;21.3084;?
+52183;Gerdauen, Kreisstadt;54.3625;21.3084;1
 52183;Gerdowen;54.3625;21.3084;?
 52183;Schelesnodoroschnyj;54.3625;21.3084;?
 52183;Железнодорожный;54.3625;21.3084;?
@@ -13841,7 +13841,7 @@
 53084;Güldenfelde;54.0333;19.3089;1
 53084;Güldenfeldt;54.0333;19.3089;0
 53084;Złotnica;54.0333;19.3089;0
-53086;Gumbinnen,  Kreisstadt;54.5929;22.204;?
+53086;Gumbinnen, Kreisstadt;54.5929;22.204;1
 53086;Gussew;54.5929;22.204;?
 53086;Гусев;54.5929;22.204;?
 53089;Gonau;54.498;21.115;0
@@ -14545,7 +14545,7 @@
 53304;Heiligelinde;54.0262;21.2191;1
 53304;Heiligen Linde;54.0262;21.2191;0
 53304;Święta Lipka;54.0262;21.2191;0
-53305;Heiligenbeil,  Kreisstadt;54.4625;19.9427;?
+53305;Heiligenbeil, Kreisstadt;54.4625;19.9427;1
 53305;Mamonowo;54.4625;19.9427;?
 53305;Мамоново;54.4625;19.9427;?
 53307;Heiligenfeld;54.0928;20.6352;0
@@ -14589,7 +14589,7 @@
 53317;Молодецкое;54.6913;20.8378;0
 53318;Ausheiligenwalde;54.67;20.8588;0
 53318;Heiligenwaldstädt;54.67;20.8588;1
-53319;Heilsberg,  Kreisstadt;54.1274;20.5829;?
+53319;Heilsberg, Kreisstadt;54.1274;20.5829;1
 53319;Lecbarg;54.1274;20.5829;?
 53319;Lidzbark Warmiński;54.1274;20.5829;?
 53320;Heilsberg Kr. Heilsberg, ehemalige Ordensburg;54.1273;20.5859;1
@@ -15024,7 +15024,7 @@
 53459;Wyłudki;53.8797;21.931;0
 53459;Wyludtken;53.8797;21.931;0
 53461;Heidekrug Kr. Heydekrug;55.3437;21.4628;1
-53461;Heydekrug,  Kreisstadt;55.3437;21.4628;0
+53461;Heydekrug, Kreisstadt;55.3437;21.4628;1
 53461;Šilutė;55.3437;21.4628;0
 53461;Szillekarczema;55.3437;21.4628;0
 53461;Szillekarszmo;55.3437;21.4628;0
@@ -15765,7 +15765,7 @@
 53700;Insterblick;54.6765;21.8411;?
 53700;Priretschnoe;54.6765;21.8411;?
 53700;Приречное;54.6765;21.8411;?
-53701;Insterburg,  Kreisstadt;54.6357;21.816;?
+53701;Insterburg, Kreisstadt;54.6357;21.816;1
 53701;Insterburgk;54.6357;21.816;?
 53701;Instirburg;54.6357;21.816;?
 53701;Tschernjachowsk;54.6357;21.816;?
@@ -16269,7 +16269,7 @@
 53866;Januszewo;53.8787;20.989;0
 53866;Johannisberg Kr. Rößel, Gem. Bischofsburg;53.8787;20.989;1
 53867;Hansborck;53.6301;21.8108;?
-53867;Johannisburg,  Kreisstadt;53.6301;21.8108;?
+53867;Johannisburg, Kreisstadt;53.6301;21.8108;1
 53867;Johannspurgk;53.6301;21.8108;?
 53867;Johansburg;53.6301;21.8108;?
 53867;Pisz;53.6301;21.8108;?
@@ -22597,7 +22597,7 @@
 55926;Lubotaggen-Michel-Pudwin;55.6256;21.2168;?
 55928;Labeiaü;54.8628;21.1115;?
 55928;Labia;54.8628;21.1115;?
-55928;Labiau,  Kreisstadt;54.8628;21.1115;?
+55928;Labiau, Kreisstadt;54.8628;21.1115;1
 55928;Labiaw;54.8628;21.1115;?
 55928;Labiow;54.8628;21.1115;?
 55928;Lischke Labiau;54.8628;21.1115;?
@@ -24425,7 +24425,7 @@
 56477;Lottienenhof;54.6115;20.696;0
 56477;Lottinenhof;54.6115;20.696;1
 56478;Giżycko;54.0389;21.7748;?
-56478;Lötzen,  Kreisstadt;54.0389;21.7748;?
+56478;Lötzen, Kreisstadt;54.0389;21.7748;1
 56479;Alt Lötzen;54.0548;21.7983;?
 56479;Lötzen, Försterei;54.0548;21.7983;?
 56480;Louisenberg;54.3772;20.8017;?
@@ -24737,7 +24737,7 @@
 56600;Lusajny;53.8652;20.1544;0
 56600;Luzeinen;53.8652;20.1544;1
 56603;Ełk;53.8252;22.3558;?
-56603;Lyck,  Kreisstadt;53.8252;22.3558;?
+56603;Lyck, Kreisstadt;53.8252;22.3558;1
 56603;Zu Likke;53.8252;22.3558;?
 56604;Lyck, Domäne;53.8192;22.339;?
 56605;Lyck, Forstamt und Oberförsterei;53.8201;22.3456;?
@@ -25018,7 +25018,7 @@
 56692;Saschenzy ;55.0319;21.3156;0
 56692;Саженцы ;55.0319;21.3156;0
 56693;Malbork;54.0376;19.0341;?
-56693;Marienburg (Westpr.),  Kreisstadt;54.0376;19.0341;?
+56693;Marienburg (Westpr.), Kreisstadt;54.0376;19.0341;1
 56693;Marienburg a. d. Nogat;54.0376;19.0341;?
 56693;Marienburg i. Westpr.;54.0376;19.0341;?
 56696;Abbau Roszinski;54.3558;19.8088;0
@@ -25090,7 +25090,7 @@
 56731;Marienwalde Kr. Rastenburg;54.2138;21.4528;1
 56731;Wólka Jankowska;54.2138;21.4528;0
 56732;Kwidzyn;53.7362;18.9245;?
-56732;Marienwerder,  Kreisstadt;53.7362;18.9245;?
+56732;Marienwerder, Kreisstadt;53.7362;18.9245;1
 56733;Marienwerder, Landgestüt;53.7106;18.9574;?
 56733;Stadniki;53.7106;18.9574;?
 56734;Marckoffsken;54.0156;22.6088;0
@@ -25600,7 +25600,7 @@
 56877;Glaupeda;55.7147;21.134;?
 56877;Klaipėda;55.7147;21.134;?
 56877;Klawppedda;55.7147;21.134;?
-56877;Memel,  Kreisstadt;55.7147;21.134;?
+56877;Memel, Kreisstadt;55.7147;21.134;1
 56877;Memelburg;55.7147;21.134;?
 56878;Aukstnemune, gir.;55.0699;22.3505;?
 56878;Memelhöhe;55.0699;22.3505;?
@@ -26185,7 +26185,7 @@
 57060;Глинное;54.7712;21.856;0
 57061;Klein Mohlen;54.773;21.8692;?
 57061;Mohlen, Försterei;54.773;21.8692;?
-57063;Mohrungen,  Kreisstadt;53.9162;19.9302;?
+57063;Mohrungen, Kreisstadt;53.9162;19.9302;1
 57063;Morąg;53.9162;19.9302;?
 57063;Morungen;53.9162;19.9302;?
 57064;Mohrungen-Stadtwald;53.8844;19.8848;?
@@ -27055,7 +27055,7 @@
 57397;Nehne;54.685;21.347;1
 57397;Nehnen;54.685;21.347;0
 57397;Noine;54.685;21.347;0
-57398;Neidenburg,  Kreisstadt;53.3617;20.4303;?
+57398;Neidenburg, Kreisstadt;53.3617;20.4303;1
 57398;Nidzica;53.3617;20.4303;?
 574;Kutkuhnen;54.8558;22.1916;0
 574;Kuttenhof;54.8558;22.1916;0
@@ -28810,7 +28810,7 @@
 58084;Orsy;54.3512;20.4744;0
 58084;Urschen;54.3512;20.4744;0
 58085;Ortelsburck;53.5643;20.996;?
-58085;Ortelsburg,  Kreisstadt;53.5643;20.996;?
+58085;Ortelsburg, Kreisstadt;53.5643;20.996;1
 58085;Ortelßburgk;53.5643;20.996;?
 58085;Szczytno;53.5643;20.996;?
 58085;Vor der Ortulfsburg;53.5643;20.996;?
@@ -28895,7 +28895,7 @@
 58106;Plimpelken;54.7255;22.2975;0
 58106;Грозное;54.7255;22.2975;0
 58107;Osterode;53.7033;19.9652;1
-58107;Osterode (Ostpr.),  Kreisstadt;53.7033;19.9652;0
+58107;Osterode (Ostpr.), Kreisstadt;53.7033;19.9652;1
 58107;Osterode i. Ostpr.;53.7033;19.9652;0
 58107;Ostróda;53.7033;19.9652;0
 58108;Januscha;53.4367;20.2908;0
@@ -31223,7 +31223,7 @@
 58831;Eylaw;54.388;20.6414;0
 58831;Neuhof;54.388;20.6414;1
 58831;Preusch Eylau;54.388;20.6414;0
-58831;Preußisch Eylau,  Kreisstadt;54.388;20.6414;0
+58831;Preußisch Eylau, Kreisstadt;54.388;20.6414;1
 58831;Prusche Ilaw;54.388;20.6414;0
 58831;Багратионовск;54.388;20.6414;0
 58833;Abbau Böhnke;53.6713;22.3909;0
@@ -31233,7 +31233,7 @@
 58834;Holland;54.0664;19.6601;?
 58834;Pasłęk;54.0664;19.6601;?
 58834;Paslok;54.0664;19.6601;?
-58834;Preußisch Holland,  Kreisstadt;54.0664;19.6601;?
+58834;Preußisch Holland, Kreisstadt;54.0664;19.6601;1
 58835;Neukonigsdorff;54.0809;19.2878;0
 58835;Nuwe Konigisdorff;54.0809;19.2878;0
 58835;Oleśno;54.0809;19.2878;0
@@ -31807,7 +31807,7 @@
 59009;Różanki;53.684;19.4133;0
 59011;Kętrzyn;54.078;21.3784;?
 59011;Rastembork (Kętrzyn);54.078;21.3784;?
-59011;Rastenburg,  Kreisstadt;54.078;21.3784;?
+59011;Rastenburg, Kreisstadt;54.078;21.3784;1
 59012;Rastenburg, Zuckerfabrik;54.0712;21.3883;?
 59013;Rastenburger Stadtwappen;54.016;21.4101;?
 59014;Rastenburger Vorstadt;54.2545;20.827;?
@@ -32602,7 +32602,7 @@
 59241;Rymken;53.7552;22.2059;1
 59241;Rymki;53.7552;22.2059;0
 59243;Prabuty;53.7595;19.2008;?
-59243;Riesenburg,  Kreisstadt;53.7595;19.2008;?
+59243;Riesenburg, Kreisstadt;53.7595;19.2008;1
 59244;Obrzynowo;53.78;19.2644;0
 59244;Riesenkirch;53.78;19.2644;1
 59245;Riesenwalde;53.7434;19.2627;1
@@ -33073,7 +33073,7 @@
 59384;Rosenberg Kr. Labiau;54.7452;21.5663;1
 59384;Wesselowo;54.7452;21.5663;0
 59384;Веселово ;54.7452;21.5663;0
-59386;Rosenberg (Westpr.),  Kreisstadt;53.7194;19.3416;?
+59386;Rosenberg (Westpr.), Kreisstadt;53.7194;19.3416;1
 59386;Rosenberg i. Westpr.;53.7194;19.3416;?
 59386;Rosenberg in Preussen;53.7194;19.3416;?
 59386;Susz;53.7194;19.3416;?
@@ -35061,7 +35061,7 @@
 59981;Dobrowolsk;54.7715;22.5098;?
 59981;Pilkaln;54.7715;22.5098;?
 59981;Pillekaln;54.7715;22.5098;?
-59981;Pillkallen, Kreisstadt;54.7715;22.5098;?
+59981;Pillkallen, Kreisstadt;54.7715;22.5098;1
 59981;Schloßberg, Kreisstadt;54.7715;22.5098;?
 59981;Schloßbergk;54.7715;22.5098;?
 59981;Добровольск;54.7715;22.5098;?
@@ -36725,7 +36725,7 @@
 60481;Seegensburg;53.8717;21.307;?
 60481;Seenßburg;53.8717;21.307;?
 60481;Seesburck;53.8717;21.307;?
-60481;Sensburg,  Kreisstadt;53.8717;21.307;?
+60481;Sensburg, Kreisstadt;53.8717;21.307;1
 60481;Sensburgk;53.8717;21.307;?
 60481;Seynsborg;53.8717;21.307;?
 60481;Seynsburg;53.8717;21.307;?
@@ -38692,7 +38692,7 @@
 61106;Kerrin;54.6243;22.4803;1
 61106;Stubbenhof;54.6243;22.4803;0
 61106;Wannagupchen;54.6243;22.4803;0
-61107;Stuhm,  Kreisstadt;53.9174;19.0401;?
+61107;Stuhm, Kreisstadt;53.9174;19.0401;1
 61107;Sztum;53.9174;19.0401;?
 61108;Stuhmerfeld;53.9396;19.002;0
 61108;Stuhmerfelde;53.9396;19.002;1
@@ -40015,7 +40015,7 @@
 61533;Зайцево;54.8677;20.5259;0
 61536;Marggrabowa;54.0396;22.5083;1
 61536;Olecko;54.0396;22.5083;0
-61536;Treuburg,  Kreisstadt;54.0396;22.5083;0
+61536;Treuburg, Kreisstadt;54.0396;22.5083;1
 61537;Sędrowo;53.3705;21.0136;0
 61537;Sendrowen;53.3705;21.0136;1
 61537;Treudorf;53.3705;21.0136;0
@@ -41624,7 +41624,7 @@
 62128;Wehlack;54.143;21.3893;1
 62129;Velowe;54.6169;21.2317;?
 62129;Vilaw;54.6169;21.2317;?
-62129;Wehlau,  Kreisstadt;54.6169;21.2317;?
+62129;Wehlau, Kreisstadt;54.6169;21.2317;1
 62129;Welau;54.6169;21.2317;?
 62129;Welaw;54.6169;21.2317;?
 62129;Welow;54.6169;21.2317;?
@@ -43823,7 +43823,7 @@
 629;Meldienen;54.8461;21.9958;1
 629;Большово;54.8461;21.9958;0
 62912;Gołdap;54.3091;22.3053;?
-62912;Goldap,  Kreisstadt;54.3091;22.3053;?
+62912;Goldap, Kreisstadt;54.3091;22.3053;1
 62912;Goldapp;54.3091;22.3053;?
 62915;Seubersdorf Kr. Marienwerder;53.6161;18.9991;0
 62915;Seubersdorff;53.6161;18.9991;0
@@ -44973,7 +44973,7 @@
 936;Советск;55.0688;21.837;?
 937;Sowjetsk;55.0828;21.8997;0
 937;Tilse;55.0828;21.8997;?
-937;Tilsit,  Kreisstadt;55.0828;21.8997;1
+937;Tilsit, Kreisstadt;55.0828;21.8997;1
 937;Советск;55.0828;21.8997;?
 938;Sowjetsk;55.0793;21.8249;?
 938;Советск;55.0793;21.8249;?
