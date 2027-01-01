@@ -15,7 +15,7 @@
 <script>
 (()=>{
  const CSV_URL='./Istoriniu_vietovardziu_sarasas.csv';
- const map=L.map('map',{preferCanvas:true,zoomControl:true}).setView([54.65,21.3],7);
+ const map=L.map('map',{preferCanvas:true,zoomControl:true}).setView([54.65,20.5],7);
  // Google Maps tile coordinates in Meyers Gazetteer are standard XYZ / Web Mercator.
  const historical=L.tileLayer('https://www.meyersgaz.org/karten/g/{z}/{x},{y}.jpg',{tileSize:256,minZoom:3,maxZoom:18,opacity:1,attribution:'Historical map tiles: Meyers Gazetteer / Karte des Deutschen Reiches'}).addTo(map);
  historical.on('tileerror',()=>{document.getElementById('map-status').textContent=' ';});
